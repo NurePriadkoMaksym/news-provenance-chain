@@ -1,0 +1,808 @@
+{
+  "network": "localhost",
+  "label": "local-12s",
+  "reps": 20,
+  "generatedAt": "2026-12-19T09:29:33.080Z",
+  "rows": [
+    {
+      "op": "registerArticle",
+      "ms": 2446.4627000000037,
+      "sendMs": 4.79210000000603,
+      "gas": 149635,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 2813.6324000000022,
+      "sendMs": 6.228500000011991,
+      "gas": 150112,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 7122.239600000001,
+      "sendMs": 4.567200000004959,
+      "gas": 91245,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 6175.232900000017,
+      "sendMs": 4.977100000003702,
+      "gas": 106225,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 5.071900000009919,
+      "sendMs": 2.7479999999923166,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 11634.335699999996,
+      "sendMs": 6.365999999979977,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 7993.94749999998,
+      "sendMs": 4.892399999982445,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 1807.5384000000195,
+      "sendMs": 4.5556000000215136,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 10462.578299999994,
+      "sendMs": 4.57029999999213,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 5.247900000016671,
+      "sendMs": 2.9359000000113156,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 11692.7782,
+      "sendMs": 5.512199999997392,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 957.1602999999886,
+      "sendMs": 5.315499999996973,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 3611.128299999982,
+      "sendMs": 3.8941999999806285,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 2488.31779999999,
+      "sendMs": 6.710499999986496,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 5.6472000000067055,
+      "sendMs": 3.456800000014482,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 9823.103599999973,
+      "sendMs": 6.662000000011176,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 300.9722999999649,
+      "sendMs": 6.087799999979325,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 11371.623299999977,
+      "sendMs": 4.285099999979138,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 2697.0238000000245,
+      "sendMs": 4.716299999970943,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 5.744699999981094,
+      "sendMs": 3.2413999999989755,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 9537.18220000004,
+      "sendMs": 5.708000000042375,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 2090.374700000044,
+      "sendMs": 5.521500000031665,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 6601.1656000000075,
+      "sendMs": 5.0711000000010245,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 11677.243599999987,
+      "sendMs": 4.7070999999996275,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 5.450399999972433,
+      "sendMs": 3.0366999999969266,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 1556.0084999999963,
+      "sendMs": 5.28449999995064,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 11164.384100000025,
+      "sendMs": 4.477000000013504,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 10403.17259999999,
+      "sendMs": 5.111299999989569,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 7806.521100000013,
+      "sendMs": 6.798600000038277,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 5.079300000041258,
+      "sendMs": 2.6692000000039116,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 797.6437000000151,
+      "sendMs": 5.377299999992829,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 232.85250000003725,
+      "sendMs": 6.036900000006426,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 11420.77270000003,
+      "sendMs": 5.098400000017136,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 3322.1696999999695,
+      "sendMs": 5.696300000010524,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 3.4100999999791384,
+      "sendMs": 2.1437000000150874,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 810.5389999999898,
+      "sendMs": 6.283100000000559,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 6801.878700000001,
+      "sendMs": 4.765399999974761,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 2853.4144000000088,
+      "sendMs": 4.791900000011083,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 7786.897800000035,
+      "sendMs": 4.714000000036322,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 4.697700000018813,
+      "sendMs": 2.6363000000128523,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 920.6467999999877,
+      "sendMs": 5.400299999979325,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 10919.993499999982,
+      "sendMs": 3.515599999926053,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 7128.755500000087,
+      "sendMs": 5.037600000039674,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 3393.457199999946,
+      "sendMs": 5.565899999928661,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 4.1493000000482425,
+      "sendMs": 2.422900000005029,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 5027.6902999999,
+      "sendMs": 5.2674999999580905,
+      "gas": 132523,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 3703.6959000000497,
+      "sendMs": 5.831899999990128,
+      "gas": 150112,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 5958.529800000018,
+      "sendMs": 5.42070000001695,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 9779.28059999994,
+      "sendMs": 4.317500000004657,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 6.592899999930523,
+      "sendMs": 3.356199999921955,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 9258.132700000075,
+      "sendMs": 7.076200000010431,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 8644.840699999942,
+      "sendMs": 4.456000000005588,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 10072.83169999998,
+      "sendMs": 4.193399999989197,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 487.2713999999687,
+      "sendMs": 5.867299999925308,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 3.7949000000953674,
+      "sendMs": 2.1554999999934807,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 7368.536699999939,
+      "sendMs": 3.9453999999677762,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 5239.032600000035,
+      "sendMs": 5.224500000011176,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 11146.287299999967,
+      "sendMs": 3.6983999999938533,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 7441.791100000031,
+      "sendMs": 5.929300000076182,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 4.834900000016205,
+      "sendMs": 2.713400000007823,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 8135.046700000064,
+      "sendMs": 5.691000000108033,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 9728.193699999945,
+      "sendMs": 4.211799999931827,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 6625.240699999966,
+      "sendMs": 5.296699999948032,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 4384.764599999995,
+      "sendMs": 5.176700000069104,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 5.446699999971315,
+      "sendMs": 3.1687000000383705,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 244.90300000004936,
+      "sendMs": 4.672400000039488,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 6766.77919999999,
+      "sendMs": 4.714500000001863,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 909.9634999999544,
+      "sendMs": 5.666999999899417,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 5377.491000000038,
+      "sendMs": 4.396899999934249,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 4.87769999995362,
+      "sendMs": 2.7656000000424683,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 4704.862399999984,
+      "sendMs": 6.064600000041537,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 6893.483000000007,
+      "sendMs": 5.245699999970384,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 8512.722000000067,
+      "sendMs": 4.7092000000411645,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 5450.865300000063,
+      "sendMs": 5.474900000030175,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 4.850099999923259,
+      "sendMs": 2.6291999999666587,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 9531.52489999996,
+      "sendMs": 6.04859999998007,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 10278.978400000022,
+      "sendMs": 4.150099999969825,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 4157.744799999986,
+      "sendMs": 4.846000000019558,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 9145.691599999904,
+      "sendMs": 4.275099999969825,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 3.8058999999193475,
+      "sendMs": 2.0708999999333173,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 9909.784900000086,
+      "sendMs": 4.149900000076741,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 7409.3908999999985,
+      "sendMs": 5.6441999999806285,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 4437.160199999926,
+      "sendMs": 4.803199999965727,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 8496.457199999946,
+      "sendMs": 6.964900000020862,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 4.289299999945797,
+      "sendMs": 2.5351999999256805,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 6363.433900000062,
+      "sendMs": 5.165400000056252,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 11232.173100000015,
+      "sendMs": 4.2493000000249594,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 1480.8403000000399,
+      "sendMs": 6.755400000023656,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 7070.054400000023,
+      "sendMs": 4.933400000096299,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 4.619899999932386,
+      "sendMs": 2.859500000020489,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 7238.607000000076,
+      "sendMs": 5.62410000001546,
+      "gas": 132535,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 5419.319799999939,
+      "sendMs": 5.337099999887869,
+      "gas": 150124,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 2944.695000000065,
+      "sendMs": 6.4842000000644475,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 2409.5804999999236,
+      "sendMs": 4.459199999924749,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 4.340000000083819,
+      "sendMs": 2.482900000177324,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    },
+    {
+      "op": "registerArticle",
+      "ms": 6573.279300000053,
+      "sendMs": 5.428700000047684,
+      "gas": 132523,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "submitScore",
+      "ms": 62.09960000007413,
+      "sendMs": 5.969199999934062,
+      "gas": 150112,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "openRound",
+      "ms": 11398.734100000001,
+      "sendMs": 4.352200000081211,
+      "gas": 91257,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "stake",
+      "ms": 9991.189700000221,
+      "sendMs": 4.7963000000454485,
+      "gas": 106237,
+      "blocksWaited": 1,
+      "status": 1
+    },
+    {
+      "op": "verifyProvenance(view)",
+      "ms": 5.207799999974668,
+      "sendMs": 2.5989000000990927,
+      "gas": 0,
+      "blocksWaited": 0,
+      "status": 1
+    }
+  ]
+}

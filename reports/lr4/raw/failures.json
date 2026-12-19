@@ -1,0 +1,63 @@
+[
+ {
+  "id": "F1",
+  "name": "Оракул недоступний",
+  "articles": 5,
+  "status_while_down": [
+   "Registered",
+   "Registered",
+   "Registered",
+   "Registered",
+   "Registered"
+  ],
+  "recovered": true,
+  "recovery_s_after_restart": 3.4600918292999268,
+  "lost": 0,
+  "user_sees": "статус Registered, оцінки ще немає (екран «Рішення моделі»: очікування оракула)"
+ },
+ {
+  "id": "F2",
+  "name": "Сховище недоступне для оракула",
+  "articles": 3,
+  "oracle_status_during_outage": {
+   "6337": "failed",
+   "6338": "failed",
+   "6339": "failed"
+  },
+  "scored_after_plain_restart": 0,
+  "scored_after_retry_failed": 3,
+  "recovery_s_with_retry_failed": 3.434770345687866,
+  "lost": 0,
+  "finding": "відсутній файл класифікується як постійна помилка (Permanent): після повернення сховища потрібен ручний --retry-failed"
+ },
+ {
+  "id": "F3",
+  "name": "Сховище недоступне для API (завантаження тексту)",
+  "upload": {
+   "http": 500,
+   "body": "Internal Server Error"
+  },
+  "finding": "до транзакції справа не доходить: користувач не платить газ за статтю без файлу; але відповідь — загальна 500 без пояснення"
+ },
+ {
+  "id": "F4",
+  "name": "RPC-вузол недоступний для оракула",
+  "oracle_process_alive_during_outage": false,
+  "recovered": true,
+  "recovery_s": 3.4432055950164795,
+  "lost": 0,
+  "log_tail": [
+   "{\"ts\": \"2026-12-19T09:16:26Z\", \"level\": \"INFO\", \"event\": \"model_version_resolved\", \"versionId\": 1, \"modelSha256\": \"4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd\"}",
+   "{\"ts\": \"2026-12-19T09:16:26Z\", \"level\": \"INFO\", \"event\": \"article_scored\", \"articleId\": 6340, \"latencyMs\": 71, \"status\": \"scored\", \"fakeProbability\": 1, \"versionId\": 1, \"tx\": \"0xfd36bd648e8ad6d494172d713b6fb7b8ed7bf2dc0892b80b3f9bddf14ac179fd\", \"gasUsed\": 150136, \"explanationCID\": \"bafkreicrdzqxeedy3kx6fsmj5h56b3ee3kvlrhuiorpqnhf6262corghcq\", \"inferMs\": 25.0}",
+   "{\"ts\": \"2026-12-19T09:16:26Z\", \"level\": \"INFO\", \"event\": \"article_scored\", \"articleId\": 6341, \"latencyMs\": 61, \"status\": \"scored\", \"fakeProbability\": 3, \"versionId\": 1, \"tx\": \"0xc8ed9d36028bae941358b776654c91ddadbaa1bc765a81eb03ce5d5d20a66b2f\", \"gasUsed\": 150136, \"explanationCID\": \"bafkreice5zrnaywbujj6qcraj33uh5hj2qtpikhowm2objx6qniei3twou\", \"inferMs\": 15.8}"
+  ]
+ },
+ {
+  "id": "F5",
+  "name": "Відхилена транзакція",
+  "duplicate": "('execution reverted: Error: VM Exception while processing transaction: reverted with custom error \\'ArticleAlreadyExists(\"0xc002ba01e9e66eeca4db7938c262ce70cf8",
+  "unregistered_publisher": "('execution reverted: Error: VM Exception while processing transaction: reverted with custom error \\'PublisherNotRegistered(\"0xb80b60e35D374d20FC5eEF86cd2De9382",
+  "articles_count_unchanged": true,
+  "user_sees": "frontend/src/lib/errors.js розшифровує назву помилки (ArticleAlreadyExists, PublisherNotRegistered) у зрозуміле повідомлення"
+ }
+]

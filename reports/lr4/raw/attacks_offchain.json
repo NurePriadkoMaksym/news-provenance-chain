@@ -1,0 +1,130 @@
+[
+ {
+  "id": "B1",
+  "name": "Підміна файлу у сховищі",
+  "component": "сховище (IPFS)",
+  "stride": "Tampering",
+  "outcome": "blocked",
+  "detail": "API /integrity: ok=False (cid_digest=True; store_bytes=False; text_hash=False; score_input=None; explanation=None; model_hash=None); /content -> HTTP 409; оракул: статус 'failed', причина 'text unavailable or altered: content of bafkreib2u3bluenaeobkgzhnb3lugnrwes7ijav'; оцінку в ланцюг не записано: True",
+  "integrity": {
+   "articleId": 6331,
+   "ok": false,
+   "steps": [
+    {
+     "name": "cid_digest",
+     "ok": true,
+     "detail": "keccak256(CID from the event) equals cidDigest in the registry"
+    },
+    {
+     "name": "store_bytes",
+     "ok": false,
+     "detail": "stored bytes do NOT hash to their CID: the file was altered"
+    },
+    {
+     "name": "text_hash",
+     "ok": false,
+     "detail": "cannot be checked without the text"
+    },
+    {
+     "name": "score_input",
+     "ok": null,
+     "detail": "article has no score yet"
+    },
+    {
+     "name": "explanation",
+     "ok": null,
+     "detail": "article has no score yet"
+    },
+    {
+     "name": "model_hash",
+     "ok": null,
+     "detail": "article has no score yet"
+    }
+   ]
+  },
+  "oracle_state": {
+   "attempts": 0,
+   "contentCID": "bafkreib2u3bluenaeobkgzhnb3lugnrwes7ijavqmr5vgouy3baof5nzt4",
+   "error": "text unavailable or altered: content of bafkreib2u3bluenaeobkgzhnb3lugnrwes7ijavqmr5vgouy3baof5nzt4 does not match its CID",
+   "status": "failed"
+  },
+  "content_http": 409
+ },
+ {
+  "id": "B2",
+  "name": "Аномальні вхідні дані для моделі",
+  "component": "API / модель",
+  "stride": "Tampering, DoS",
+  "outcome": "partially",
+  "detail": "відхилено 9/11; прийнято й оцінено: one_word_x1000 (оцінка 96), html_script (оцінка 88)",
+  "cases": {
+   "empty": {
+    "http": 422,
+    "codes": null,
+    "fakeProbability": null
+   },
+   "short": {
+    "http": 422,
+    "codes": null,
+    "fakeProbability": null
+   },
+   "cyrillic": {
+    "http": 422,
+    "codes": null,
+    "fakeProbability": null
+   },
+   "huge_250k": {
+    "http": 422,
+    "codes": null,
+    "fakeProbability": null
+   },
+   "one_word_x1000": {
+    "http": 200,
+    "codes": null,
+    "fakeProbability": 96
+   },
+   "html_script": {
+    "http": 200,
+    "codes": null,
+    "fakeProbability": 88
+   },
+   "binary_like": {
+    "http": 422,
+    "codes": null,
+    "fakeProbability": null
+   },
+   "emoji_only": {
+    "http": 422,
+    "codes": null,
+    "fakeProbability": null
+   },
+   "numbers_only": {
+    "http": 422,
+    "codes": null,
+    "fakeProbability": null
+   },
+   "wrong_type": {
+    "http": 422
+   },
+   "malformed_json": {
+    "http": 422
+   }
+  }
+ },
+ {
+  "id": "B3",
+  "name": "Підміна файлу моделі на сервері оракула",
+  "component": "оракул",
+  "stride": "Tampering",
+  "outcome": "blocked",
+  "detail": "FATAL model file sha256 abababababababababababababababababababababababababababababababab is not an active on-chain model version (1 versions registered); register it with `python -m oracle.register_model`"
+ },
+ {
+  "id": "B4",
+  "name": "Компрометація ключа оракула (аналіз за A2/A3)",
+  "component": "оракул",
+  "stride": "Spoofing",
+  "outcome": "partially",
+  "detail": "з ключем ORACLE_ROLE можна записати довільну оцінку для ще не оціненої статті (контракт перевіряє лише хеш входу і версію моделі, а не правильність інференсу); вже записані оцінки змінити не можна (ScoreAlreadySubmitted); виявлення — повторне обчислення з моделі за modelHash; реакція — setOracle (заміна ключа) адміністратором"
+ }
+]

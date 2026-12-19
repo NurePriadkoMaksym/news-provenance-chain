@@ -1,0 +1,173 @@
+{
+ "eth_usd": 1567.49,
+ "gwei": {
+  "ethereum-mainnet (поточна)": 0.0688483225,
+  "ethereum-mainnet (1 gwei)": 1.0,
+  "ethereum-mainnet (10 gwei, пік)": 10.0
+ },
+ "l2_exec_gwei": {
+  "arbitrum-one": 0.02002,
+  "base-mainnet": 0.0063788335,
+  "optimism-mainnet": 0.001004231
+ },
+ "l1_fee_wei": {
+  "base-mainnet": {
+   "registerArticle": 2310579331,
+   "submitScore": 1994663919,
+   "openRound": 884023801,
+   "stake": 1041981507,
+   "finalize": 884023801,
+   "claimReward": 1041981507
+  },
+  "optimism-mainnet": {
+   "registerArticle": 3158696549,
+   "submitScore": 2726821778,
+   "openRound": 1208512035,
+   "stake": 1424449421,
+   "finalize": 1208512035,
+   "claimReward": 1424449421
+  },
+  "arbitrum-one": {
+   "registerArticle": 9060000000,
+   "submitScore": 7640000000,
+   "openRound": 4599236000,
+   "stake": 5462848000,
+   "finalize": 4605648000,
+   "claimReward": 5450352000
+  }
+ },
+ "per_op_usd": {
+  "registerArticle": {
+   "gas": 132523.0,
+   "calldata_bytes": 434,
+   "ethereum-mainnet (поточна)": 0.014301757195518882,
+   "ethereum-mainnet (1 gwei)": 0.20772847727000002,
+   "ethereum-mainnet (10 gwei, пік)": 2.0772847727,
+   "arbitrum-one": 0.0041729255743454,
+   "arbitrum-one (L1-частка)": 1.42014594e-05,
+   "base-mainnet": 0.0013286871797094136,
+   "base-mainnet (L1-частка)": 3.62180999554919e-06,
+   "optimism-mainnet": 0.00021355860171092138,
+   "optimism-mainnet (L1-частка)": 4.95122525359201e-06
+  },
+  "submitScore": {
+   "gas": 150112.0,
+   "calldata_bytes": 370,
+   "ethereum-mainnet (поточна)": 0.01619994548971673,
+   "ethereum-mainnet (1 gwei)": 0.23529905888000002,
+   "ethereum-mainnet (10 gwei, пік)": 2.3529905888,
+   "arbitrum-one": 0.0047226627823776,
+   "arbitrum-one (L1-частка)": 1.1975623599999999e-05,
+   "base-mainnet": 0.0015040601350486097,
+   "base-mainnet (L1-частка)": 3.1266157463933104e-06,
+   "optimism-mainnet": 0.0002405688750669185,
+   "optimism-mainnet (L1-частка)": 4.27426586879722e-06
+  },
+  "openRound": {
+   "gas": 91257.0,
+   "calldata_bytes": 146,
+   "ethereum-mainnet (поточна)": 0.009848369387890908,
+   "ethereum-mainnet (1 gwei)": 0.14304443493000002,
+   "ethereum-mainnet (10 gwei, пік)": 1.4304443493,
+   "arbitrum-one": 0.00287095884373624,
+   "arbitrum-one (L1-частка)": 7.20925643764e-06,
+   "base-mainnet": 0.0009138423319878836,
+   "base-mainnet (L1-частка)": 1.38569846782949e-06,
+   "optimism-mainnet": 0.00014554398646393098,
+   "optimism-mainnet (L1-частка)": 1.89433052974215e-06
+  },
+  "stake": {
+   "gas": 89243.5,
+   "calldata_bytes": 178,
+   "ethereum-mainnet (поточна)": 0.009631074366549877,
+   "ethereum-mainnet (1 gwei)": 0.139888293815,
+   "ethereum-mainnet (10 gwei, пік)": 1.39888293815,
+   "arbitrum-one": 0.00280912660178782,
+   "arbitrum-one (L1-частка)": 8.56295961152e-06,
+   "base-mainnet": 0.0008939574304373722,
+   "base-mainnet (L1-частка)": 1.63329559240743e-06,
+   "optimism-mainnet": 0.00014271297140905457,
+   "optimism-mainnet (L1-частка)": 2.23281022292329e-06
+  },
+  "finalize": {
+   "gas": 105770.0,
+   "calldata_bytes": 146,
+   "ethereum-mainnet (поточна)": 0.01141459866264748,
+   "ethereum-mainnet (1 gwei)": 0.16579341730000002,
+   "ethereum-mainnet (10 gwei, пік)": 1.657934173,
+   "arbitrum-one": 0.0033264035215295196,
+   "arbitrum-one (L1-частка)": 7.21930718352e-06,
+   "base-mainnet": 0.001058954302820549,
+   "base-mainnet (L1-частка)": 1.38569846782949e-06,
+   "optimism-mainnet": 0.00016838921977833845,
+   "optimism-mainnet (L1-частка)": 1.89433052974215e-06
+  },
+  "claimReward": {
+   "gas": 70138.0,
+   "calldata_bytes": 178,
+   "ethereum-mainnet (поточна)": 0.0075692268223576525,
+   "ethereum-mainnet (1 gwei)": 0.10994061362,
+   "ethereum-mainnet (10 gwei, пік)": 1.0994061362,
+   "arbitrum-one": 0.00220955445692888,
+   "arbitrum-one (L1-частка)": 8.54337225648e-06,
+   "base-mainnet": 0.0007029261647622197,
+   "base-mainnet (L1-частка)": 1.63329559240743e-06,
+   "optimism-mainnet": 0.00011263858257914951,
+   "optimism-mainnet (L1-частка)": 2.23281022292329e-06
+  }
+ },
+ "article_registration_usd": {
+  "ethereum-mainnet (поточна)": 0.03050170268523561,
+  "ethereum-mainnet (1 gwei)": 0.44302753615,
+  "ethereum-mainnet (10 gwei, пік)": 4.4302753615,
+  "arbitrum-one": 0.008895588356723001,
+  "base-mainnet": 0.0028327473147580235,
+  "optimism-mainnet": 0.0004541274767778399,
+  "gas": 282635.0
+ },
+ "full_cycle_usd": {
+  "ethereum-mainnet (поточна)": 0.08616527311358906,
+  "ethereum-mainnet (1 gwei)": 1.25152320325,
+  "ethereum-mainnet (10 gwei, пік)": 12.5152320325,
+  "arbitrum-one": 0.02513031283942216,
+  "base-mainnet": 0.00799931113996564,
+  "optimism-mainnet": 0.0012787637909965175,
+  "gas": 798425.0
+ },
+ "ops_per_day": 1000,
+ "monthly_usd": {
+  "ethereum-mainnet (поточна)": {
+   "article_only_usd": 915.0510805570683,
+   "full_cycle_usd": 2584.9581934076714
+  },
+  "ethereum-mainnet (1 gwei)": {
+   "article_only_usd": 13290.8260845,
+   "full_cycle_usd": 37545.696097500004
+  },
+  "ethereum-mainnet (10 gwei, пік)": {
+   "article_only_usd": 132908.26084499998,
+   "full_cycle_usd": 375456.960975
+  },
+  "arbitrum-one": {
+   "article_only_usd": 266.86765070169,
+   "full_cycle_usd": 753.9093851826648
+  },
+  "base-mainnet": {
+   "article_only_usd": 84.9824194427407,
+   "full_cycle_usd": 239.9793341989692
+  },
+  "optimism-mainnet": {
+   "article_only_usd": 13.623824303335196,
+   "full_cycle_usd": 38.362913729895524
+  }
+ },
+ "fixed_monthly_usd": {
+  "VPS 2 vCPU/4 GB (оракул + API + індекс)": 12.0,
+  "IPFS-пінінг 1000 статей/добу x ~6 КБ ≈ 0,2 ГБ/міс": 0.0,
+  "RPC-провайдер (безкоштовний тариф до ~100 тис. запитів/добу)": 0.0
+ },
+ "centralized_monthly_usd": {
+  "VPS + PostgreSQL/SQLite": 12.0,
+  "резервні копії": 2.0
+ }
+}

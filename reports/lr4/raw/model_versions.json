@@ -1,0 +1,56 @@
+{
+ "registration": {
+  "tx": "0xdc5b6ad969d9d60b81f1334033b6dc0d63a9c29f013b54f4c5b18c518b0c1975",
+  "gas": 101005
+ },
+ "versions": [
+  {
+   "versionId": 1,
+   "modelHash": "4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd",
+   "active": true,
+   "registeredAt": 1797671066,
+   "localFile": "model_v1.joblib",
+   "hashMatches": true
+  },
+  {
+   "versionId": 2,
+   "modelHash": "9906d3f30fa26337380904685e5697ba0df2503445a8574ac1606fb82d4ab629",
+   "active": true,
+   "registeredAt": 1798981013,
+   "localFile": "model_v2.joblib",
+   "hashMatches": true
+  }
+ ],
+ "scored_articles_checked": 197,
+ "scored_articles_versionIds": [
+  1
+ ],
+ "compare": {
+  "v1": {
+   "clean": {
+    "precision": 0.9474885844748858,
+    "recall": 0.9606481481481481,
+    "f1": 0.9540229885057471,
+    "roc_auc": 0.991112316220776,
+    "pr_auc": 0.9909565659195674,
+    "accuracy": 0.9552071668533034
+   },
+   "attack_k20_recall": 0.47685185185185186,
+   "attack_k40_recall": 0.13194444444444445
+  },
+  "v2": {
+   "clean": {
+    "precision": 0.9282511210762332,
+    "recall": 0.9583333333333334,
+    "f1": 0.9430523917995444,
+    "roc_auc": 0.9881196272194104,
+    "pr_auc": 0.9872375503832367,
+    "accuracy": 0.9440089585666294
+   },
+   "attack_k20_recall": 0.5972222222222222,
+   "attack_k40_recall": 0.40046296296296297
+  },
+  "disagreement_share": 0.020156774916013438,
+  "score_points_abs_diff_mean": 2.427771556550952
+ }
+}

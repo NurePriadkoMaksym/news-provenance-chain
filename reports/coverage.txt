@@ -1,0 +1,127 @@
+
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> CredibilityOracle.sol
+> interfaces/ICredibilityOracle.sol
+> interfaces/IProvenanceRegistry.sol
+> ProvenanceRegistry.sol
+> VerificationMarket.sol
+
+Coverage skipped for:
+=====================
+
+> test/RejectingVerifier.sol
+
+Compilation:
+============
+
+Compiled 25 Solidity files successfully (evm target: cancun).
+
+Network Info
+============
+> HardhatEVM: v2.29.2
+> network:    hardhat
+
+
+
+  CredibilityOracle
+    ✔ rejects zero addresses in the constructor (163ms)
+    model versions
+      ✔ registers versions only by MODEL_ADMIN_ROLE and rejects a zero hash
+      ✔ rejects scores from a deactivated or unknown version (132ms)
+    submitScore
+      ✔ stores the result, model version and input hash, emits the event and moves the article to Scored
+      ✔ accepts only the oracle role
+      ✔ checks the boundaries of the score: 0 and 100 pass, 101 fails
+      ✔ rejects an input hash that differs from the registered content hash
+      ✔ rejects an unknown article, an empty explanation CID and a repeated call
+      ✔ keeps old scores unchanged when a new model version is released (98ms)
+      ✔ reverts getScore for an unscored article
+    emergency procedures
+      ✔ blocks scores while paused
+      ✔ replaces the oracle key: the old key loses access, the new one gets it
+    signed scores (EIP-712)
+      ✔ accepts a score signed by the oracle and relayed by anyone
+      ✔ rejects an expired signature, a signer without the role and a tampered score
+      ✔ exposes the EIP-712 domain separator
+
+  Integration: main scenario of the system
+    ✔ publisher -> off-chain store -> oracle -> market -> verdict, reputation and payouts (84ms)
+    ✔ a confirmed article is final: the state machine rejects a new round through the market (146ms)
+    ✔ oracle key compromise: admin pauses, replaces the key, existing scores stay untouched (45ms)
+    ✔ integrity check: the genuine file passes, a substituted file fails
+    ✔ off-chain helpers: IPFS-compatible CID and stable normalization
+
+  ProvenanceRegistry
+    publishers
+      ✔ registers a publisher, keeping only the metadata digest in storage
+      ✔ rejects an empty or too long name and a second registration
+    articles
+      ✔ registers an article: digests in storage, full CID and URL in the event, status Registered
+      ✔ rejects articles from unregistered publishers
+      ✔ rejects a zero hash, an empty CID and a duplicate hash (78ms)
+      ✔ lets anyone check provenance for free by content hash
+      ✔ reverts for an unknown article and reports existence
+      ✔ returns articles page by page with a capped page size (468ms)
+    state machine
+      ✔ allows exactly the transitions of the article state machine (107ms)
+      ✔ rejects an invalid transition and a caller without STATUS_ROLE (89ms)
+    reputation and pause
+      ✔ lets only the market change reputation of registered publishers
+      ✔ blocks new articles while paused; only the admin can pause
+
+  VerificationMarket
+    ✔ validates constructor parameters (50ms)
+    openRound
+      ✔ requires a model score (69ms)
+      ✔ opens round 1, emits RoundOpened and moves the article to UnderReview (120ms)
+    stake
+      ✔ records the stake with weight equal to the amount for a new verifier (102ms)
+      ✔ rejects a stake below the minimum, side None and a second stake
+      ✔ accepts a stake in the last second and rejects it at the deadline
+      ✔ rejects a stake when there is no open round
+      ✔ gives no advantage to splitting one stake across several new accounts (127ms)
+    withdrawStake
+      ✔ returns the stake while nobody has staked on the opposite side
+      ✔ refuses after the opposite side has staked, without a stake, and after the deadline
+      ✔ lets the Disagree side withdraw too
+    finalize
+      ✔ cannot finalize before the deadline or without a round
+      ✔ Agree wins with a 'fake' model score: article ConfirmedFake, publisher reputation -20 (162ms)
+      ✔ Disagree wins with a 'fake' model score: article ConfirmedCredible, reputation +10 (50ms)
+      ✔ Agree wins with a 'credible' model score: article ConfirmedCredible (141ms)
+      ✔ one-sided round ends Unverified, every stake is returned in full, and a new round can be opened
+      ✔ a tie ends Unverified without changing reputation
+    claimReward
+      ✔ pays the winner stake plus the slashed share and the loser half of the stake (180ms)
+      ✔ rejects claiming twice, without a stake, before finalization and for an unknown round (55ms)
+      ✔ reverts with TransferFailed if the verifier refuses ETH and keeps the claim open (52ms)
+      ✔ keeps the market solvent with rounding: several winners and losers with odd amounts (179ms)
+    reputation factor
+      ✔ grows by 0.05 per correct vote, is capped at 2.0 and falls to the 0.5 floor (1642ms)
+    pause
+      ✔ blocks new rounds and stakes but keeps finalize and claims available (144ms)
+
+
+  55 passing (5s)
+
+--------------------------|----------|----------|----------|----------|----------------|
+File                      |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+--------------------------|----------|----------|----------|----------|----------------|
+ contracts/               |      100 |    92.93 |      100 |      100 |                |
+  CredibilityOracle.sol   |      100 |    90.74 |      100 |      100 |                |
+  ProvenanceRegistry.sol  |      100 |       98 |      100 |      100 |                |
+  VerificationMarket.sol  |      100 |    91.49 |      100 |      100 |                |
+ contracts/interfaces/    |      100 |      100 |      100 |      100 |                |
+  ICredibilityOracle.sol  |      100 |      100 |      100 |      100 |                |
+  IProvenanceRegistry.sol |      100 |      100 |      100 |      100 |                |
+--------------------------|----------|----------|----------|----------|----------------|
+All files                 |      100 |    92.93 |      100 |      100 |                |
+--------------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json

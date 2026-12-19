@@ -1,0 +1,19 @@
+{
+  "raw_rows": 6335,
+  "after_dropna": 6335,
+  "after_min_length": 5967,
+  "dropped_conflicting_labels": 0,
+  "after_dedup_text": 5901,
+  "length_p995": 28315,
+  "split_sizes": {
+    "train": 4118,
+    "val": 890,
+    "test": 893
+  },
+  "label_share_fake": {
+    "train": 0.5034,
+    "val": 0.518,
+    "test": 0.4838
+  },
+  "seed": 42
+}

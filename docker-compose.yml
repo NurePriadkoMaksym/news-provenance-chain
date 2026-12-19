@@ -1,0 +1,59 @@
+# One command: docker compose up --build     then open http://localhost:5173
+# The Hardhat accounts below are PUBLIC development keys: never use them on a real network.
+x-app: &app
+  build: .
+  volumes:
+    - shared:/shared
+  environment: &env
+    LOCAL_RPC_URL: http://chain:8545
+    RPC_URL: http://chain:8545
+    PUBLIC_RPC_URL: http://localhost:8545
+    NETWORK: localhost
+    OFFCHAIN_DIR: /shared/offchain-data
+    ORACLE_STATE: /shared/oracle-state.json
+    CORS_ORIGINS: http://localhost:5173
+
+services:
+  chain:
+    <<: *app
+    command: npx hardhat node --hostname 0.0.0.0
+    ports: ["8545:8545"]
+    healthcheck: { test: ["CMD", "curl", "-sf", "-X", "POST", "-H", "content-type: application/json", "--data", '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}', "http://localhost:8545"], interval: 3s, retries: 40 }
+
+  setup:   # one-shot: compile, deploy the three contracts, register the model hash on-chain
+    <<: *app
+    depends_on: { chain: { condition: service_healthy } }
+    environment:
+      <<: *env
+      ADMIN_PRIVATE_KEY: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
+    command: >
+      sh -c "npx hardhat compile && npx hardhat run scripts/deploy.js --network localhost &&
+             cp deployments/localhost.json /shared/localhost.json &&
+             python -m oracle.register_model --network localhost && touch /shared/ready"
+    restart: "no"
+
+  oracle:
+    <<: *app
+    depends_on: { setup: { condition: service_completed_successfully } }
+    environment:
+      <<: *env
+      ORACLE_PRIVATE_KEY: "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"
+    command: sh -c "python -m oracle.service --network localhost --poll 3 --state /shared/oracle-state.json"
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    depends_on: { setup: { condition: service_completed_successfully } }
+    command: sh -c "mkdir -p deployments && cp /shared/localhost.json deployments/localhost.json && uvicorn backend.app:app --host 0.0.0.0 --port 8000"
+    ports: ["8000:8000"]
+
+  web:
+    <<: *app
+    depends_on: [api]
+    working_dir: /app/frontend
+    environment: { BACKEND_URL: "http://api:8000" }
+    command: npx vite preview --host 0.0.0.0
+    ports: ["5173:5173"]
+
+volumes:
+  shared:

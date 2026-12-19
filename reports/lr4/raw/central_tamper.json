@@ -1,0 +1,42 @@
+{
+ "article": 101,
+ "before": {
+  "id": 101,
+  "contentHash": "aed86d1920126bba5ade08e73c334d7981512ba595921dff49c15f56e808d5c5",
+  "publisher": "pub-tamper",
+  "publishedAt": 1797671803.8244996,
+  "status": "Scored",
+  "fakeProbability": 100,
+  "modelSha256": "4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd"
+ },
+ "after": {
+  "id": 101,
+  "contentHash": "aed86d1920126bba5ade08e73c334d7981512ba595921dff49c15f56e808d5c5",
+  "publisher": "pub-tamper",
+  "publishedAt": 1797585403.8244996,
+  "status": "ConfirmedCredible",
+  "fakeProbability": 0,
+  "modelSha256": "4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd"
+ },
+ "audit_before": [
+  {
+   "id": 501,
+   "ts": 1797671803.8245454,
+   "actor": "pub-tamper",
+   "action": "registerArticle+score",
+   "payload": "{\"id\": 101, \"hash\": \"aed86d1920126bba5ade08e73c334d7981512ba595921dff49c15f56e808d5c5\", \"score\": 100}"
+  }
+ ],
+ "audit_after": [
+  {
+   "id": 501,
+   "ts": 1797671803.8245454,
+   "actor": "pub-tamper",
+   "action": "registerArticle+score",
+   "payload": "{\"id\": 101, \"hash\": \"aed86d1920126bba5ade08e73c334d7981512ba595921dff49c15f56e808d5c5\", \"score\": 0}"
+  }
+ ],
+ "tamper_ms": 11.984299999994619,
+ "visible_to_reader": false,
+ "note": "score, status and publish time changed by one SQL transaction; the audit row was rewritten too, so the API shows a consistent, false history"
+}

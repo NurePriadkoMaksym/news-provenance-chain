@@ -1,0 +1,55 @@
+INFO:Detectors:
+Detector: arbitrary-send-eth
+VerificationMarket._send(address,uint256) (contracts/VerificationMarket.sol#313-316) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = address(to).call{value: amount}() (contracts/VerificationMarket.sol#314)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+INFO:Detectors:
+Detector: incorrect-equality
+CredibilityOracle.getScore(uint256) (contracts/CredibilityOracle.sol#181-185) uses a dangerous strict equality:
+	- score.submittedAt == 0 (contracts/CredibilityOracle.sol#183)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: timestamp
+CredibilityOracle.submitScoreSigned(uint256,uint8,uint32,bytes32,string,uint256,bytes) (contracts/CredibilityOracle.sol#135-153) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (contracts/CredibilityOracle.sol#144)
+CredibilityOracle.getScore(uint256) (contracts/CredibilityOracle.sol#181-185) uses timestamp for comparisons
+	Dangerous comparisons:
+	- score.submittedAt == 0 (contracts/CredibilityOracle.sol#183)
+CredibilityOracle.hasScore(uint256) (contracts/CredibilityOracle.sol#188-190) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _scores[articleId].submittedAt != 0 (contracts/CredibilityOracle.sol#189)
+CredibilityOracle.getModelVersion(uint32) (contracts/CredibilityOracle.sol#193-196) uses timestamp for comparisons
+	Dangerous comparisons:
+	- versionId == 0 || versionId > _versions.length (contracts/CredibilityOracle.sol#194)
+CredibilityOracle._submit(uint256,uint8,uint32,bytes32,string,address) (contracts/CredibilityOracle.sol#210-237) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _scores[articleId].submittedAt != 0 (contracts/CredibilityOracle.sol#219)
+CredibilityOracle._activeVersion(uint32) (contracts/CredibilityOracle.sol#239-243) uses timestamp for comparisons
+	Dangerous comparisons:
+	- versionId == 0 || versionId > _versions.length (contracts/CredibilityOracle.sol#240)
+ProvenanceRegistry.articleExists(uint256) (contracts/ProvenanceRegistry.sol#182-184) uses timestamp for comparisons
+	Dangerous comparisons:
+	- articleId < _articles.length (contracts/ProvenanceRegistry.sol#183)
+ProvenanceRegistry.getArticles(uint256,uint256) (contracts/ProvenanceRegistry.sol#199-208) uses timestamp for comparisons
+	Dangerous comparisons:
+	- offset >= total (contracts/ProvenanceRegistry.sol#201)
+	- i < end (contracts/ProvenanceRegistry.sol#205)
+	- offset + limit > total (contracts/ProvenanceRegistry.sol#203)
+ProvenanceRegistry._get(uint256) (contracts/ProvenanceRegistry.sol#210-213) uses timestamp for comparisons
+	Dangerous comparisons:
+	- articleId >= _articles.length (contracts/ProvenanceRegistry.sol#211)
+VerificationMarket.finalize(uint256) (contracts/VerificationMarket.sol#202-229) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < round.deadline (contracts/VerificationMarket.sol#207)
+VerificationMarket._openRound(uint256) (contracts/VerificationMarket.sol#305-311) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= round.deadline (contracts/VerificationMarket.sol#310)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in VerificationMarket._send(address,uint256) (contracts/VerificationMarket.sol#313-316):
+	- (ok,None) = address(to).call{value: amount}() (contracts/VerificationMarket.sol#314)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (34 contracts with 102 detectors), 14 result(s) found

@@ -1,0 +1,299 @@
+[
+  {
+    "id": "A1",
+    "name": "Виклик привілейованих функцій без ролі",
+    "component": "контракти",
+    "stride": "Elevation of privilege",
+    "outcome": "blocked",
+    "detail": "9/9 викликів відхилено",
+    "calls": {
+      "CredibilityOracle.submitScore": {
+        "ok": false,
+        "error": "AccessControlUnauthorizedAccount",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1\""
+      },
+      "CredibilityOracle.registerModelVersion": {
+        "ok": false,
+        "error": "AccessControlUnauthorizedAccount",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0xb7609db9f435ebd05e54adc511a533df2209083ffa60bd512c37a75f420f4464\""
+      },
+      "CredibilityOracle.setOracle": {
+        "ok": false,
+        "error": "AccessControlUnauthorizedAccount",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x0000000000000000000000000000000000000000000000000000000000000000\""
+      },
+      "ProvenanceRegistry.setStatus": {
+        "ok": false,
+        "error": "AccessControlUnauthorizedAccount",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x1d6755e7a775373fc57a9dec51fdd6764a0fdedce0ba5e3c1541de2ea2bcc4f1\""
+      },
+      "ProvenanceRegistry.updateReputation": {
+        "ok": false,
+        "error": "AccessControlUnauthorizedAccount",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x395f08be531c0d7403cba7c5ffd2b57329184452bcebcd6a48299ebbbf39db6f\""
+      },
+      "ProvenanceRegistry.pause": {
+        "ok": false,
+        "error": "AccessControlUnauthorizedAccount",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x0000000000000000000000000000000000000000000000000000000000000000\""
+      },
+      "VerificationMarket.pause": {
+        "ok": false,
+        "error": "AccessControlUnauthorizedAccount",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x0000000000000000000000000000000000000000000000000000000000000000\""
+      },
+      "ProvenanceRegistry.grantRole(ORACLE)": {
+        "ok": false,
+        "error": "AccessControlUnauthorizedAccount",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x0000000000000000000000000000000000000000000000000000000000000000\""
+      },
+      "ProvenanceRegistry.registerArticle (unregistered publisher)": {
+        "ok": false,
+        "error": "PublisherNotRegistered",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\""
+      }
+    }
+  },
+  {
+    "id": "A2",
+    "name": "Підроблений оракул і підроблені оцінки",
+    "component": "оракул/CredibilityOracle",
+    "stride": "Spoofing, Tampering",
+    "outcome": "blocked",
+    "detail": "чужий підпис: InvalidSigner; змінена оцінка під справжнім підписом: InvalidSigner; інший хеш входу: InputHashMismatch; невідома версія моделі: InactiveModelVersion; оцінка 150: ScoreOutOfRange",
+    "calls": {
+      "foreignSigner": {
+        "ok": false,
+        "error": "InvalidSigner",
+        "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\""
+      },
+      "tamperedScore": {
+        "ok": false,
+        "error": "InvalidSigner",
+        "args": "\"0xeDf48E7384951431413d5F28AF716c8D7562F4fb\""
+      },
+      "wrongInputHash": {
+        "ok": false,
+        "error": "InputHashMismatch",
+        "args": "\"0x3cfcd47974ad15c7d82cd159e7ba5eaf70ef294354c55fd5b4fdcd72d8659c6f\", \"0x4ee27dec20c71e075b35b9413707ac95fe1319412bceff9ab065550e42324a43\""
+      },
+      "unknownVersion": {
+        "ok": false,
+        "error": "InactiveModelVersion",
+        "args": "7"
+      },
+      "outOfRange": {
+        "ok": false,
+        "error": "ScoreOutOfRange",
+        "args": "150"
+      }
+    }
+  },
+  {
+    "id": "A3",
+    "name": "Повторна відправка результату і підпису",
+    "component": "CredibilityOracle/ProvenanceRegistry",
+    "stride": "Tampering, Repudiation",
+    "outcome": "blocked",
+    "detail": "той самий підпис: ScoreAlreadySubmitted; повтор submitScore: ScoreAlreadySubmitted; підпис на іншу статтю: InvalidSigner; прострочений: SignatureExpired; повторна реєстрація хешу: ArticleAlreadyExists",
+    "calls": {
+      "first": {
+        "ok": true,
+        "gas": 155617,
+        "logs": 2
+      },
+      "replaySame": {
+        "ok": false,
+        "error": "ScoreAlreadySubmitted",
+        "args": "0"
+      },
+      "replayDirect": {
+        "ok": false,
+        "error": "ScoreAlreadySubmitted",
+        "args": "0"
+      },
+      "replayOther": {
+        "ok": false,
+        "error": "InvalidSigner",
+        "args": "\"0x7E02D060ba822dF06EBED1689B4097d8B1966f9F\""
+      },
+      "expired": {
+        "ok": false,
+        "error": "SignatureExpired",
+        "args": "1797671973"
+      },
+      "dupArticle": {
+        "ok": false,
+        "error": "ArticleAlreadyExists",
+        "args": "\"0x7ee2b94682f5338e65463c84693028cb101e716eea417732741b5afa8f2fcf48\""
+      }
+    }
+  },
+  {
+    "id": "A4",
+    "name": "Повторне входження у виплату",
+    "component": "VerificationMarket",
+    "stride": "Tampering, Elevation of privilege",
+    "outcome": "blocked",
+    "detail": "спроб повторного входу 1, успішних: false; виплачено 0.0025 ETH (очікувано 0.0025); друга спроба: AlreadyClaimed",
+    "calls": {
+      "claim": {
+        "ok": true,
+        "gas": 124671,
+        "logs": 1
+      },
+      "second": {
+        "ok": false,
+        "error": "AlreadyClaimed"
+      },
+      "withdraw": {
+        "ok": true,
+        "gas": 78344,
+        "logs": 1
+      },
+      "paidWei": "2500000000000000",
+      "expectedWei": "2500000000000000"
+    }
+  },
+  {
+    "id": "A5",
+    "name": "Зловживання адміністратора (інсайдер)",
+    "component": "ProvenanceRegistry/ролі",
+    "stride": "Tampering, Repudiation",
+    "outcome": "partially",
+    "detail": "переписати оцінку: ScoreAlreadySubmitted; відкотити вердикт: InvalidTransition; змінити хеш/автора/час: функції немає. АЛЕ: адміністратор видав собі STATUS_ROLE/MARKET_ROLE і встановив вердикт (true) та репутацію (true) — це видно в подіях RoleGranted (6) і ArticleStatusChanged",
+    "calls": {
+      "overwriteScore": {
+        "ok": false,
+        "error": "ScoreAlreadySubmitted",
+        "args": "0"
+      },
+      "forceVerdict": {
+        "ok": true,
+        "gas": 33853,
+        "logs": 1
+      },
+      "reputation": {
+        "ok": true,
+        "gas": 31655,
+        "logs": 1
+      },
+      "rewindVerdict": {
+        "ok": false,
+        "error": "InvalidTransition",
+        "args": "0, 4, 3"
+      },
+      "editArticleFunctionExists": {
+        "ok": false,
+        "functions": [
+          "DEFAULT_ADMIN_ROLE",
+          "MARKET_ROLE",
+          "MAX_NAME_LENGTH",
+          "MAX_PAGE",
+          "STATUS_ROLE",
+          "articleCount",
+          "articleExists",
+          "getArticle",
+          "getArticles",
+          "getPublisher",
+          "getRoleAdmin",
+          "grantRole",
+          "hasRole",
+          "isTransitionAllowed",
+          "pause",
+          "paused",
+          "registerArticle",
+          "registerPublisher",
+          "renounceRole",
+          "revokeRole",
+          "setStatus",
+          "supportsInterface",
+          "unpause",
+          "updateReputation",
+          "verifyProvenance"
+        ]
+      }
+    },
+    "roleGrantedEvents": 6
+  },
+  {
+    "id": "A6",
+    "name": "Атака Сивіли (10 акаунтів замість одного)",
+    "component": "VerificationMarket",
+    "stride": "Spoofing",
+    "outcome": "blocked",
+    "detail": "вага 10 акаунтів по 0,001 ETH = 0.01, одного акаунта 0,01 ETH = 0.01: розбиття не дає переваги (лише витрати на газ: 10 ставок замість однієї)",
+    "weights": {
+      "sybil": "10000000000000000",
+      "single": "10000000000000000"
+    }
+  },
+  {
+    "id": "A7",
+    "name": "Кит + випередження (ставка після перегляду пулів)",
+    "component": "VerificationMarket",
+    "stride": "Tampering (економічна)",
+    "outcome": "succeeded",
+    "detail": "атакувальник побачив пул 0,02 ETH і поставив 0.020000000000000001 ETH проти 5 чесних учасників — вердикт визначила одна ставка (outcome=2). Прийнятий ризик прототипу; захист — commit-reveal, ліміт частки ставки",
+    "calls": {
+      "stake": {
+        "ok": true,
+        "gas": 72238,
+        "logs": 1
+      }
+    }
+  },
+  {
+    "id": "A8",
+    "name": "Привласнення чужої статті (копія / копія зі зміною 1 символу)",
+    "component": "ProvenanceRegistry",
+    "stride": "Spoofing, Repudiation",
+    "outcome": "partially",
+    "detail": "точна копія: ArticleAlreadyExists; копія з іншими пробілами: ArticleAlreadyExists (нормалізація); зміна одного символу: прийнято — хеш інший. Пріоритет доводиться часом блоку оригіналу",
+    "calls": {
+      "exact": {
+        "ok": false,
+        "error": "ArticleAlreadyExists",
+        "args": "\"0xaff98c3fac580dafc4802358f6503c538f972b5e468aafb62956ede5a1548053\""
+      },
+      "whitespace": {
+        "ok": false,
+        "error": "ArticleAlreadyExists",
+        "args": "\"0xaff98c3fac580dafc4802358f6503c538f972b5e468aafb62956ede5a1548053\""
+      },
+      "oneChar": {
+        "ok": true,
+        "gas": 132283,
+        "logs": 2
+      }
+    }
+  },
+  {
+    "id": "A9",
+    "name": "Пауза не заморожує кошти учасників",
+    "component": "VerificationMarket",
+    "stride": "Denial of service",
+    "outcome": "blocked",
+    "detail": "під паузою: finalize OK, claimReward OK, нова ставка EnforcedPause, нова стаття EnforcedPause",
+    "calls": {
+      "fin": {
+        "ok": true,
+        "gas": 105758,
+        "logs": 3
+      },
+      "claim": {
+        "ok": true,
+        "gas": 71193,
+        "logs": 1
+      },
+      "newStake": {
+        "ok": false,
+        "error": "EnforcedPause"
+      },
+      "newArticle": {
+        "ok": false,
+        "error": "EnforcedPause"
+      }
+    }
+  }
+]

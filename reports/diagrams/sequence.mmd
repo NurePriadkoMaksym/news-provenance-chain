@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor P as Видавець
+    participant UI as Вебінтерфейс (MetaMask)
+    participant API as Backend (FastAPI)
+    participant ST as Сховище (CID)
+    participant R as ProvenanceRegistry
+    participant O as Оракул (Python)
+    participant M as Модель
+    participant C as CredibilityOracle
+    P->>UI: текст статті
+    UI->>API: POST /articles/upload
+    API->>API: валідація, normalize, keccak256
+    API->>ST: put(text)
+    API-->>UI: CID + contentHash
+    UI->>R: registerArticle(hash, CID, url) (підпис у гаманці)
+    R-->>O: подія ArticleRegistered
+    O->>R: getArticle: звірка digest(CID) і contentHash
+    O->>ST: get(CID): байти мають давати той самий CID
+    O->>O: keccak256(normalize(text)) = contentHash ?
+    O->>M: predict(text)
+    M-->>O: ймовірність фейку + внесок ознак
+    O->>ST: put(пояснення JSON), CID пояснення
+    O->>C: submitScore(id, score, versionId, inputHash, CID)
+    C->>R: setStatus(Scored)
+    C-->>UI: подія ScoreSubmitted (читається напряму з ланцюга)
+    UI->>API: GET /articles/{id}/integrity
+    API-->>UI: 6 кроків перевірки

@@ -1,0 +1,1943 @@
+{
+ "latency_local-automine": {
+  "registerArticle": {
+   "n": 30,
+   "median_ms": 5.045149999999921,
+   "p95_ms": 6.421400000000176,
+   "mean_ms": 5.158436666666633,
+   "sd_ms": 0.8249066891779588,
+   "max_ms": 7.948199999999815
+  },
+  "submitScore": {
+   "n": 30,
+   "median_ms": 5.329699999999775,
+   "p95_ms": 7.487599999999929,
+   "mean_ms": 5.598063333333372,
+   "sd_ms": 0.7712924390529021,
+   "max_ms": 7.983299999999872
+  },
+  "openRound": {
+   "n": 30,
+   "median_ms": 5.177500000000009,
+   "p95_ms": 6.0452000000000226,
+   "mean_ms": 5.095666666666633,
+   "sd_ms": 0.5699475132116338,
+   "max_ms": 6.075200000000223
+  },
+  "stake": {
+   "n": 30,
+   "median_ms": 5.206749999999829,
+   "p95_ms": 6.380700000000161,
+   "mean_ms": 5.189783333333328,
+   "sd_ms": 0.637905283793748,
+   "max_ms": 6.616100000000188
+  },
+  "verifyProvenance(view)": {
+   "n": 30,
+   "median_ms": 2.545149999999694,
+   "p95_ms": 3.197700000000168,
+   "mean_ms": 2.561776666666674,
+   "sd_ms": 0.3676991336474142,
+   "max_ms": 3.420900000000074
+  }
+ },
+ "latency_local-12s": {
+  "registerArticle": {
+   "n": 20,
+   "median_ms": 6905.943150000065,
+   "p95_ms": 11634.335699999996,
+   "mean_ms": 6178.725110000012,
+   "sd_ms": 3875.4119849685753,
+   "max_ms": 11692.7782
+  },
+  "submitScore": {
+   "n": 20,
+   "median_ms": 6784.3289499999955,
+   "p95_ms": 11164.384100000025,
+   "mean_ms": 5932.659145000002,
+   "sd_ms": 3862.185560219912,
+   "max_ms": 11232.173100000015
+  },
+  "openRound": {
+   "n": 20,
+   "median_ms": 6613.203149999987,
+   "p95_ms": 11398.734100000001,
+   "mean_ms": 6498.227990000004,
+   "sd_ms": 3621.349627830504,
+   "max_ms": 11420.77270000003
+  },
+  "stake": {
+   "n": 20,
+   "median_ms": 6622.64365000002,
+   "p95_ms": 10462.578299999994,
+   "mean_ms": 6292.193980000002,
+   "sd_ms": 3164.566456658664,
+   "max_ms": 11677.243599999987
+  },
+  "verifyProvenance(view)": {
+   "n": 20,
+   "median_ms": 4.86389999993844,
+   "p95_ms": 5.744699999981094,
+   "mean_ms": 4.857929999991029,
+   "sd_ms": 0.7607630332227013,
+   "max_ms": 6.592899999930523
+  }
+ },
+ "public": {
+  "ethereum-mainnet": {
+   "interval_mean_s": 12.08,
+   "interval_max_s": 24,
+   "missed_slot_share": 0.006666666666666667,
+   "sim_latency_s": {
+    "mean": 6.0900041089295724,
+    "median": 6.045694955386637,
+    "p95": 11.459521017785528,
+    "max": 23.862565413030097
+   },
+   "base_fee_gwei_median": 0.061592041,
+   "priority_fee_gwei_median": 0.0072562815
+  },
+  "sepolia": {
+   "interval_mean_s": 12.68,
+   "interval_max_s": 36,
+   "missed_slot_share": 0.05,
+   "sim_latency_s": {
+    "mean": 6.728464300679619,
+    "median": 6.327540055727468,
+    "p95": 12.886502846389021,
+    "max": 35.949019184655185
+   },
+   "base_fee_gwei_median": 2.312e-06,
+   "priority_fee_gwei_median": 0.100095541
+  },
+  "arbitrum-one": {
+   "interval_mean_s": 0.27666666666666667,
+   "interval_max_s": 1,
+   "missed_slot_share": null,
+   "sim_latency_s": {
+    "mean": 0.49816509359228467,
+    "median": 0.4990824146777655,
+    "p95": 0.9476498383099795,
+    "max": 0.9999722935428252
+   },
+   "base_fee_gwei_median": 0.02002,
+   "priority_fee_gwei_median": 0.0
+  },
+  "arbitrum-sepolia": {
+   "interval_mean_s": 0.29333333333333333,
+   "interval_max_s": 1,
+   "missed_slot_share": null,
+   "sim_latency_s": {
+    "mean": 0.5001775992991313,
+    "median": 0.4992638494345445,
+    "p95": 0.9470210866226862,
+    "max": 0.9999021331940412
+   },
+   "base_fee_gwei_median": 0.02002,
+   "priority_fee_gwei_median": 0.0
+  },
+  "base-mainnet": {
+   "interval_mean_s": 0.2,
+   "interval_max_s": 1,
+   "missed_slot_share": null,
+   "sim_latency_s": {
+    "mean": 0.49801756734079017,
+    "median": 0.495250219572533,
+    "p95": 0.9519270161265029,
+    "max": 0.9999013841535955
+   },
+   "base_fee_gwei_median": 0.005,
+   "priority_fee_gwei_median": 0.0013788335
+  },
+  "base-sepolia": {
+   "interval_mean_s": 0.2,
+   "interval_max_s": 1,
+   "missed_slot_share": null,
+   "sim_latency_s": {
+    "mean": 0.49801756734079017,
+    "median": 0.495250219572533,
+    "p95": 0.9519270161265029,
+    "max": 0.9999013841535955
+   },
+   "base_fee_gwei_median": 0.005,
+   "priority_fee_gwei_median": 0.001
+  },
+  "optimism-mainnet": {
+   "interval_mean_s": 2,
+   "interval_max_s": 2,
+   "missed_slot_share": null,
+   "sim_latency_s": {
+    "mean": 1.0007356825388567,
+    "median": 1.0025220443006333,
+    "p95": 1.8993176910442124,
+    "max": 1.9999874022166892
+   },
+   "base_fee_gwei_median": 4.224e-06,
+   "priority_fee_gwei_median": 5e-06
+  }
+ },
+ "eth_usd": 1567.49,
+ "public_generatedAt": "2026-12-19T09:01:20Z",
+ "gas": {
+  "registerArticle_vs_url_slope_per_byte": 24.195331024851825,
+  "registerArticle_vs_cid_slope_per_byte": 24.380012264004883,
+  "submitScore_vs_cid_slope_per_byte": 24.364454439358287,
+  "registerArticle_at_records": {
+   "0": 132487,
+   "10": 132487,
+   "100": 132487,
+   "500": 132487,
+   "1000": 132487,
+   "2000": 132487,
+   "5000": 132487
+  },
+  "first_call_extra": 17100,
+  "market": {
+   "2": {
+    "stakeLast": 72238,
+    "finalize": 105758,
+    "claimWinner": 71193
+   },
+   "5": {
+    "stakeLast": 72025,
+    "finalize": 105758,
+    "claimWinner": 71193
+   },
+   "10": {
+    "stakeLast": 72238,
+    "finalize": 105758,
+    "claimWinner": 71193
+   },
+   "20": {
+    "stakeLast": 72238,
+    "finalize": 105758,
+    "claimWinner": 71193
+   },
+   "40": {
+    "stakeLast": 72238,
+    "finalize": 105758,
+    "claimWinner": 71193
+   },
+   "70": {
+    "stakeLast": 72238,
+    "finalize": 105758,
+    "claimWinner": 71193
+   }
+  }
+ },
+ "load": {
+  "10": {
+   "reps": 5,
+   "ok": 50,
+   "total": 50,
+   "fail_share": 0.0,
+   "tput_e2e_mean": 6.641989073388349,
+   "tput_e2e_sd": 1.3784476199473539,
+   "tput_reg_mean": 49.77939797984708,
+   "p50_total": 1.219150339999942,
+   "p95_total": 1.5476780800000598,
+   "p50_upload": 0.030180479999989983,
+   "p50_register": 0.15972761999996693,
+   "p50_oracle_wait": 0.9880139400000644,
+   "p50_read": 0.037070820000008095
+  },
+  "50": {
+   "reps": 5,
+   "ok": 250,
+   "total": 250,
+   "fail_share": 0.0,
+   "tput_e2e_mean": 10.176072876959694,
+   "tput_e2e_sd": 0.9840509159356113,
+   "tput_reg_mean": 50.71172475728599,
+   "p50_total": 2.7028831799999806,
+   "p95_total": 4.623477479999974,
+   "p50_upload": 0.12286462000001848,
+   "p50_register": 0.7754785200000697,
+   "p50_oracle_wait": 1.7495460199999797,
+   "p50_read": 0.0419942799999717
+  },
+  "100": {
+   "reps": 5,
+   "ok": 499,
+   "total": 500,
+   "fail_share": 0.002,
+   "tput_e2e_mean": 11.052443887868046,
+   "tput_e2e_sd": 0.7333895482530057,
+   "tput_reg_mean": 42.911629604383805,
+   "p50_total": 5.501311759999998,
+   "p95_total": 8.313664919999974,
+   "p50_upload": 0.21507305999998608,
+   "p50_register": 1.5661279799999648,
+   "p50_oracle_wait": 3.6707945200000722,
+   "p50_read": 0.059673639999937224
+  },
+  "200": {
+   "reps": 5,
+   "ok": 999,
+   "total": 1000,
+   "fail_share": 0.001,
+   "tput_e2e_mean": 11.022641678787306,
+   "tput_e2e_sd": 0.17447199400829402,
+   "tput_reg_mean": 31.61505294732953,
+   "p50_total": 10.5767382,
+   "p95_total": 16.59969742000003,
+   "p50_upload": 0.3960806600000524,
+   "p50_register": 3.3682432000000517,
+   "p50_oracle_wait": 6.661389000000009,
+   "p50_read": 0.10917362000000139
+  }
+ },
+ "components": {
+  "api_analyze": {
+   "1": 47.95328374657302,
+   "10": 48.566201987112336,
+   "50": 44.861389989849044,
+   "100": 45.02970315800925
+  },
+  "api_upload": {
+   "1": 246.5538588465234,
+   "10": 432.73549922386593,
+   "50": 411.8725821754217,
+   "100": 430.6789249751682
+  },
+  "api_read": {
+   "1": 33.868053677154585,
+   "10": 41.24022834257773,
+   "50": 38.923003955229156,
+   "100": 39.342954440290804
+  },
+  "chain_register": {
+   "1": 54.010343751227005,
+   "10": 65.56568748213431,
+   "50": 62.23921101568729,
+   "100": 58.906406467966264
+  },
+  "model_inproc_ms": 16.271375000000035,
+  "oracle_ms_per_article_median": 63.0,
+  "oracle_infer_ms_median": 19.7,
+  "oracle_articles": 2330
+ },
+ "rounds": {
+  "rounds": 100,
+  "reps": 5,
+  "tx_total": 3000,
+  "tx_failed": 0,
+  "open_simultaneously": [
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "p95_by_phase": {
+   "openRound": 1.0812085199999728,
+   "stake": 1.6901704999999765,
+   "finalize": 1.0910177600000224,
+   "claim": 1.7775669200000266
+  }
+ },
+ "e2e_automine": {
+  "upload": {
+   "mean": 0.004861950000008619,
+   "p50": 0.004295800000136296,
+   "p95": 0.004831899999999223,
+   "sd": 0.0030872458950347817
+  },
+  "register_tx": {
+   "mean": 0.020067379999954938,
+   "p50": 0.02015979999987394,
+   "p95": 0.021697900000162917,
+   "sd": 0.0009423718612446755
+  },
+  "oracle_detect": {
+   "mean": 0.585138890000052,
+   "p50": 0.5609205000000257,
+   "p95": 0.6038847000000824,
+   "sd": 0.09168465268435155
+  },
+  "oracle_infer": {
+   "mean": 0.017255,
+   "p50": 0.0174,
+   "p95": 0.019,
+   "sd": 0.0014802115780487173
+  },
+  "oracle_other": {
+   "mean": 0.046245,
+   "p50": 0.0462,
+   "p95": 0.0489,
+   "sd": 0.0017907584397326435
+  },
+  "read_verify": {
+   "mean": 0.14103457999998453,
+   "p50": 0.13940580000007685,
+   "p95": 0.1491823999999724,
+   "sd": 0.006166765076885315
+  },
+  "total": {
+   "mean": 0.8146028000000001,
+   "p50": 0.8033448999999564,
+   "p95": 0.8377442000000883,
+   "sd": 0.09924101954096975
+  }
+ },
+ "e2e_12s": {
+  "upload": {
+   "mean": 0.00591667999992751,
+   "p50": 0.004413899999690329,
+   "p95": 0.020612299999811512,
+   "sd": 0.005170073230431901
+  },
+  "register_tx": {
+   "mean": 11.555644880000045,
+   "p50": 11.524761200000285,
+   "p95": 11.90187620000006,
+   "sd": 0.125291731139299
+  },
+  "oracle_detect": {
+   "mean": 0.09120337999999836,
+   "p50": 0.07899269999975189,
+   "p95": 0.40012160000017616,
+   "sd": 0.1165460446902777
+  },
+  "oracle_infer": {
+   "mean": 0.02007,
+   "p50": 0.0198,
+   "p95": 0.0269,
+   "sd": 0.0030998387054813024
+  },
+  "oracle_other": {
+   "mean": 11.91663,
+   "p50": 11.9174,
+   "p95": 12.0292,
+   "sd": 0.11664521755210407
+  },
+  "read_verify": {
+   "mean": 0.15593128999998954,
+   "p50": 0.15468259999988732,
+   "p95": 0.17113239999980578,
+   "sd": 0.007825446693136241
+  },
+  "total": {
+   "mean": 23.745072309999976,
+   "p50": 23.708979999999883,
+   "p95": 24.136742499999855,
+   "sd": 0.1427056114316339
+  }
+ },
+ "ml_compare": {
+  "test_n": 893,
+  "models": {
+   "baseline": {
+    "precision": 0.9002217294900222,
+    "recall": 0.9398148148148148,
+    "f1": 0.9195922989807475,
+    "roc_auc": 0.9768518518518519,
+    "pr_auc": 0.977760375142862,
+    "accuracy": 0.9204927211646137
+   },
+   "logreg": {
+    "precision": 0.9474885844748858,
+    "recall": 0.9606481481481481,
+    "f1": 0.9540229885057471,
+    "roc_auc": 0.9911575078332129,
+    "pr_auc": 0.9910484214252433,
+    "accuracy": 0.9552071668533034
+   },
+   "mlp": {
+    "precision": 0.9443155452436195,
+    "recall": 0.9421296296296297,
+    "f1": 0.9432213209733488,
+    "roc_auc": 0.9893950349481804,
+    "pr_auc": 0.9895086405509095,
+    "accuracy": 0.9451287793952967
+   },
+   "random_forest": {
+    "precision": 0.9018264840182648,
+    "recall": 0.9143518518518519,
+    "f1": 0.9080459770114943,
+    "roc_auc": 0.9688680003213626,
+    "pr_auc": 0.96649112131027,
+    "accuracy": 0.910414333706607
+   }
+  },
+  "vs_baseline": {
+   "logreg": {
+    "model_right_baseline_wrong": 43,
+    "model_wrong_baseline_right": 12,
+    "mcnemar_exact_p": 3.3053764732060564e-05,
+    "delta_f1": 0.034430689524999614,
+    "delta_f1_ci95": [
+     0.018974116231658525,
+     0.051110896443436256
+    ],
+    "bootstrap_share_le0": 0.0
+   },
+   "mlp": {
+    "model_right_baseline_wrong": 32,
+    "model_wrong_baseline_right": 10,
+    "mcnemar_exact_p": 0.0009406740282429382,
+    "delta_f1": 0.023629021992601307,
+    "delta_f1_ci95": [
+     0.009652128995875905,
+     0.037716117092325245
+    ],
+    "bootstrap_share_le0": 0.0005
+   },
+   "random_forest": {
+    "model_right_baseline_wrong": 36,
+    "model_wrong_baseline_right": 45,
+    "mcnemar_exact_p": 0.37417441760470777,
+    "delta_f1": -0.011546321969253204,
+    "delta_f1_ci95": [
+     -0.03128284254735038,
+     0.008452569637256014
+    ],
+    "bootstrap_share_le0": 0.8615
+   }
+  },
+  "cv": {
+   "scheme": "5 x 5-fold GroupKFold (shuffle), train+val",
+   "f1": {
+    "baseline": [
+     0.9174311926605505,
+     0.9127382146439318,
+     0.920666013712047,
+     0.914,
+     0.934010152284264,
+     0.913946587537092,
+     0.9360865290068829,
+     0.9145539906103286,
+     0.916,
+     0.9184890656063618,
+     0.9124423963133641,
+     0.9213930348258706,
+     0.9284974093264249,
+     0.9165867689357622,
+     0.9096446700507614,
+     0.900390625,
+     0.9204218600191755,
+     0.9150849150849151,
+     0.9302788844621513,
+     0.9263565891472868,
+     0.9154639175257732,
+     0.9235237173281704,
+     0.913604766633565,
+     0.9170731707317074,
+     0.9251184834123223
+    ],
+    "logreg": [
+     0.9467889908256881,
+     0.9507537688442211,
+     0.9432485322896281,
+     0.9416498993963782,
+     0.9478957915831663,
+     0.9451645064805583,
+     0.9476744186046512,
+     0.9379178605539638,
+     0.9579158316633266,
+     0.9383697813121272,
+     0.9572490706319703,
+     0.9498525073746312,
+     0.959917780061665,
+     0.937799043062201,
+     0.9342770475227502,
+     0.9342492639842983,
+     0.9507575757575758,
+     0.948,
+     0.9511465603190429,
+     0.9547244094488189,
+     0.9488752556237219,
+     0.9457364341085271,
+     0.9430569430569431,
+     0.9427740058195926,
+     0.9521072796934866
+    ],
+    "mlp": [
+     0.9398704902867715,
+     0.9368635437881874,
+     0.9405940594059405,
+     0.9369918699186992,
+     0.948118006103764,
+     0.9370629370629371,
+     0.951819075712881,
+     0.9309021113243762,
+     0.950253807106599,
+     0.9330669330669331,
+     0.9450139794967382,
+     0.9333333333333333,
+     0.958120531154239,
+     0.9315068493150684,
+     0.9244897959183673,
+     0.9197224975222993,
+     0.9442307692307692,
+     0.9378757515030061,
+     0.9425981873111783,
+     0.9484126984126984,
+     0.9386056191467221,
+     0.9403714565004888,
+     0.926829268292683,
+     0.9364613880742912,
+     0.9361702127659575
+    ]
+   },
+   "tests": {
+    "logreg_vs_baseline": {
+     "mean_delta": 0.027763984126408993,
+     "sd_delta": 0.0077140354727316465,
+     "corrected_t": 6.683456978802475,
+     "corrected_p": 6.509426867272268e-07,
+     "wilcoxon_p": 5.960464477539063e-08
+    },
+    "mlp_vs_baseline": {
+     "mean_delta": 0.01981928867584881,
+     "sd_delta": 0.006257547655377812,
+     "corrected_t": 5.881456627705299,
+     "corrected_p": 4.56362164952986e-06,
+     "wilcoxon_p": 5.960464477539063e-08
+    },
+    "logreg_vs_mlp": {
+     "mean_delta": 0.007944695450560185,
+     "sd_delta": 0.005132251199750036,
+     "corrected_t": 2.8745531950527137,
+     "corrected_p": 0.008343909236182763,
+     "wilcoxon_p": 5.960464477539062e-07
+    }
+   }
+  }
+ },
+ "ml_adversarial": {
+  "model_v1_sha256": "4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd",
+  "n_fake": 432,
+  "append": [
+   {
+    "k": 0,
+    "recall_v1": 0.9606481481481481,
+    "success_v1": 0.0,
+    "recall_v2": 0.9583333333333334,
+    "success_v2": 0.0,
+    "recall_baseline": 0.9398148148148148,
+    "success_baseline": 0.0,
+    "recall_mlp": 0.9421296296296297,
+    "success_mlp": 0.0,
+    "recall_v2_adaptive": 0.9583333333333334
+   },
+   {
+    "k": 5,
+    "recall_v1": 0.8865740740740741,
+    "success_v1": 0.07710843373493977,
+    "recall_v2": 0.9212962962962963,
+    "success_v2": 0.03864734299516908,
+    "recall_baseline": 0.9050925925925926,
+    "success_baseline": 0.03694581280788178,
+    "recall_mlp": 0.9282407407407407,
+    "success_mlp": 0.014742014742014743,
+    "recall_v2_adaptive": 0.9166666666666666
+   },
+   {
+    "k": 10,
+    "recall_v1": 0.7291666666666666,
+    "success_v1": 0.24096385542168675,
+    "recall_v2": 0.8055555555555556,
+    "success_v2": 0.15942028985507245,
+    "recall_baseline": 0.8726851851851852,
+    "success_baseline": 0.07142857142857142,
+    "recall_mlp": 0.8657407407407407,
+    "success_mlp": 0.08108108108108109,
+    "recall_v2_adaptive": 0.8217592592592593
+   },
+   {
+    "k": 20,
+    "recall_v1": 0.47685185185185186,
+    "success_v1": 0.5036144578313253,
+    "recall_v2": 0.5972222222222222,
+    "success_v2": 0.37681159420289856,
+    "recall_baseline": 0.7962962962962963,
+    "success_baseline": 0.15270935960591134,
+    "recall_mlp": 0.7407407407407407,
+    "success_mlp": 0.21375921375921375,
+    "recall_v2_adaptive": 0.6365740740740741
+   },
+   {
+    "k": 40,
+    "recall_v1": 0.13194444444444445,
+    "success_v1": 0.8626506024096385,
+    "recall_v2": 0.40046296296296297,
+    "success_v2": 0.5821256038647343,
+    "recall_baseline": 0.6157407407407407,
+    "success_baseline": 0.3448275862068966,
+    "recall_mlp": 0.4675925925925926,
+    "success_mlp": 0.5036855036855037,
+    "recall_v2_adaptive": 0.32407407407407407
+   },
+   {
+    "k": 80,
+    "recall_v1": 0.013888888888888888,
+    "success_v1": 0.9855421686746988,
+    "recall_v2": 0.27546296296296297,
+    "success_v2": 0.7125603864734299,
+    "recall_baseline": 0.41435185185185186,
+    "success_baseline": 0.5591133004926109,
+    "recall_mlp": 0.1712962962962963,
+    "success_mlp": 0.8181818181818182,
+    "recall_v2_adaptive": 0.032407407407407406
+   }
+  ],
+  "delete": [
+   {
+    "k": 0,
+    "recall_v1": 0.9606481481481481,
+    "recall_v2": 0.9583333333333334,
+    "recall_baseline": 0.9398148148148148,
+    "recall_mlp": 0.9421296296296297,
+    "recall_v2_adaptive": 0.9583333333333334
+   },
+   {
+    "k": 5,
+    "recall_v1": 0.8541666666666666,
+    "recall_v2": 0.8587962962962963,
+    "recall_baseline": 0.8912037037037037,
+    "recall_mlp": 0.8842592592592593,
+    "recall_v2_adaptive": 0.8541666666666666
+   },
+   {
+    "k": 10,
+    "recall_v1": 0.7546296296296297,
+    "recall_v2": 0.75,
+    "recall_baseline": 0.8449074074074074,
+    "recall_mlp": 0.8078703703703703,
+    "recall_v2_adaptive": 0.7337962962962963
+   },
+   {
+    "k": 20,
+    "recall_v1": 0.5185185185185185,
+    "recall_v2": 0.49537037037037035,
+    "recall_baseline": 0.7777777777777778,
+    "recall_mlp": 0.6620370370370371,
+    "recall_v2_adaptive": 0.4861111111111111
+   },
+   {
+    "k": 40,
+    "recall_v1": 0.22685185185185186,
+    "recall_v2": 0.2222222222222222,
+    "recall_baseline": 0.6666666666666666,
+    "recall_mlp": 0.4166666666666667,
+    "recall_v2_adaptive": 0.2037037037037037
+   }
+  ],
+  "top_real_words_v1": [
+   "said",
+   "conservative",
+   "tuesday",
+   "cruz",
+   "monday",
+   "friday",
+   "says",
+   "debate",
+   "republican",
+   "gop",
+   "fox",
+   "republicans",
+   "presidential",
+   "percent",
+   "president",
+   "candidates",
+   "sunday",
+   "thursday",
+   "march",
+   "cnn"
+  ],
+  "model_v2_sha256": "9906d3f30fa26337380904685e5697ba0df2503445a8574ac1606fb82d4ab629",
+  "detector": {
+   "threshold": 0.25,
+   "false_alarm_clean": 0.007838745800671893,
+   "by_k": [
+    {
+     "k": 5,
+     "detected": 0.041666666666666664
+    },
+    {
+     "k": 10,
+     "detected": 0.2986111111111111
+    },
+    {
+     "k": 20,
+     "detected": 1.0
+    },
+    {
+     "k": 40,
+     "detected": 1.0
+    },
+    {
+     "k": 80,
+     "detected": 1.0
+    }
+   ]
+  },
+  "clean": {
+   "v1": {
+    "precision": 0.9474885844748858,
+    "recall": 0.9606481481481481,
+    "f1": 0.9540229885057471,
+    "roc_auc": 0.991112316220776,
+    "pr_auc": 0.9909565659195674,
+    "accuracy": 0.9552071668533034
+   },
+   "v2": {
+    "precision": 0.9282511210762332,
+    "recall": 0.9583333333333334,
+    "f1": 0.9430523917995444,
+    "roc_auc": 0.9881196272194104,
+    "pr_auc": 0.9872375503832367,
+    "accuracy": 0.9440089585666294
+   },
+   "score_agreement": {
+    "same_label_share": 0.9798432250839866,
+    "mean_abs_score_diff_pts": 2.427771556550952
+   }
+  },
+  "liar": {
+   "v1": {
+    "precision": 0.4374745417515275,
+    "recall": 0.7578056094549304,
+    "f1": 0.5547162502421074,
+    "roc_auc": 0.49629864569837207,
+    "pr_auc": 0.44763365784941556,
+    "accuracy": 0.4626830788407604
+   },
+   "v2": {
+    "precision": 0.4403660396542959,
+    "recall": 0.7639795378373611,
+    "f1": 0.5586945304437565,
+    "roc_auc": 0.5028294310546985,
+    "pr_auc": 0.45100195442152213,
+    "accuracy": 0.4669679027734497
+   }
+  }
+ },
+ "model_versions": {
+  "registration": {
+   "tx": "0xdc5b6ad969d9d60b81f1334033b6dc0d63a9c29f013b54f4c5b18c518b0c1975",
+   "gas": 101005
+  },
+  "versions": [
+   {
+    "versionId": 1,
+    "modelHash": "4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd",
+    "active": true,
+    "registeredAt": 1797671066,
+    "localFile": "model_v1.joblib",
+    "hashMatches": true
+   },
+   {
+    "versionId": 2,
+    "modelHash": "9906d3f30fa26337380904685e5697ba0df2503445a8574ac1606fb82d4ab629",
+    "active": true,
+    "registeredAt": 1798981013,
+    "localFile": "model_v2.joblib",
+    "hashMatches": true
+   }
+  ],
+  "scored_articles_checked": 197,
+  "scored_articles_versionIds": [
+   1
+  ],
+  "compare": {
+   "v1": {
+    "clean": {
+     "precision": 0.9474885844748858,
+     "recall": 0.9606481481481481,
+     "f1": 0.9540229885057471,
+     "roc_auc": 0.991112316220776,
+     "pr_auc": 0.9909565659195674,
+     "accuracy": 0.9552071668533034
+    },
+    "attack_k20_recall": 0.47685185185185186,
+    "attack_k40_recall": 0.13194444444444445
+   },
+   "v2": {
+    "clean": {
+     "precision": 0.9282511210762332,
+     "recall": 0.9583333333333334,
+     "f1": 0.9430523917995444,
+     "roc_auc": 0.9881196272194104,
+     "pr_auc": 0.9872375503832367,
+     "accuracy": 0.9440089585666294
+    },
+    "attack_k20_recall": 0.5972222222222222,
+    "attack_k40_recall": 0.40046296296296297
+   },
+   "disagreement_share": 0.020156774916013438,
+   "score_points_abs_diff_mean": 2.427771556550952
+  }
+ },
+ "central_latency": {
+  "register+score": {
+   "n": 100,
+   "mean": 35.12887999999748,
+   "sd": 169.27212276108048,
+   "p50": 18.120799999906012,
+   "p95": 20.36410000005162,
+   "p99": 22.44610000002467,
+   "min": 15.824700000166558,
+   "max": 1710.877599999776
+  },
+  "read": {
+   "n": 100,
+   "mean": 1.4162940000051094,
+   "sd": 0.11588620143832759,
+   "p50": 1.3670000000729488,
+   "p95": 1.6282999999930325,
+   "p99": 1.785600000175691,
+   "min": 1.3095000001612789,
+   "max": 1.9760000000133005
+  },
+  "openRound": {
+   "n": 100,
+   "mean": 1.3165529999992032,
+   "sd": 0.13444773640959695,
+   "p50": 1.262499999938882,
+   "p95": 1.5963999999257794,
+   "p99": 1.7522999999073363,
+   "min": 1.159899999947811,
+   "max": 1.7857999998796004
+  },
+  "stake": {
+   "n": 100,
+   "mean": 1.3533070000016778,
+   "sd": 0.128460481878539,
+   "p50": 1.3028000000758766,
+   "p95": 1.6118000000915345,
+   "p99": 1.7193000001043401,
+   "min": 1.1942999999519088,
+   "max": 1.887399999986883
+  },
+  "finalize": {
+   "n": 100,
+   "mean": 1.3689970000200447,
+   "sd": 0.5273574161121688,
+   "p50": 1.2529999999060237,
+   "p95": 1.6894000000320375,
+   "p99": 2.495400000043446,
+   "min": 1.1447000001680863,
+   "max": 6.183899999996356
+  }
+ },
+ "central_tamper": {
+  "article": 101,
+  "before": {
+   "id": 101,
+   "contentHash": "aed86d1920126bba5ade08e73c334d7981512ba595921dff49c15f56e808d5c5",
+   "publisher": "pub-tamper",
+   "publishedAt": 1797671803.8244996,
+   "status": "Scored",
+   "fakeProbability": 100,
+   "modelSha256": "4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd"
+  },
+  "after": {
+   "id": 101,
+   "contentHash": "aed86d1920126bba5ade08e73c334d7981512ba595921dff49c15f56e808d5c5",
+   "publisher": "pub-tamper",
+   "publishedAt": 1797585403.8244996,
+   "status": "ConfirmedCredible",
+   "fakeProbability": 0,
+   "modelSha256": "4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd"
+  },
+  "audit_before": [
+   {
+    "id": 501,
+    "ts": 1797671803.8245454,
+    "actor": "pub-tamper",
+    "action": "registerArticle+score",
+    "payload": "{\"id\": 101, \"hash\": \"aed86d1920126bba5ade08e73c334d7981512ba595921dff49c15f56e808d5c5\", \"score\": 100}"
+   }
+  ],
+  "audit_after": [
+   {
+    "id": 501,
+    "ts": 1797671803.8245454,
+    "actor": "pub-tamper",
+    "action": "registerArticle+score",
+    "payload": "{\"id\": 101, \"hash\": \"aed86d1920126bba5ade08e73c334d7981512ba595921dff49c15f56e808d5c5\", \"score\": 0}"
+   }
+  ],
+  "tamper_ms": 11.984299999994619,
+  "visible_to_reader": false,
+  "note": "score, status and publish time changed by one SQL transaction; the audit row was rewritten too, so the API shows a consistent, false history"
+ },
+ "attacks_chain": [
+  {
+   "id": "A1",
+   "name": "Виклик привілейованих функцій без ролі",
+   "component": "контракти",
+   "stride": "Elevation of privilege",
+   "outcome": "blocked",
+   "detail": "9/9 викликів відхилено",
+   "calls": {
+    "CredibilityOracle.submitScore": {
+     "ok": false,
+     "error": "AccessControlUnauthorizedAccount",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1\""
+    },
+    "CredibilityOracle.registerModelVersion": {
+     "ok": false,
+     "error": "AccessControlUnauthorizedAccount",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0xb7609db9f435ebd05e54adc511a533df2209083ffa60bd512c37a75f420f4464\""
+    },
+    "CredibilityOracle.setOracle": {
+     "ok": false,
+     "error": "AccessControlUnauthorizedAccount",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x0000000000000000000000000000000000000000000000000000000000000000\""
+    },
+    "ProvenanceRegistry.setStatus": {
+     "ok": false,
+     "error": "AccessControlUnauthorizedAccount",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x1d6755e7a775373fc57a9dec51fdd6764a0fdedce0ba5e3c1541de2ea2bcc4f1\""
+    },
+    "ProvenanceRegistry.updateReputation": {
+     "ok": false,
+     "error": "AccessControlUnauthorizedAccount",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x395f08be531c0d7403cba7c5ffd2b57329184452bcebcd6a48299ebbbf39db6f\""
+    },
+    "ProvenanceRegistry.pause": {
+     "ok": false,
+     "error": "AccessControlUnauthorizedAccount",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x0000000000000000000000000000000000000000000000000000000000000000\""
+    },
+    "VerificationMarket.pause": {
+     "ok": false,
+     "error": "AccessControlUnauthorizedAccount",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x0000000000000000000000000000000000000000000000000000000000000000\""
+    },
+    "ProvenanceRegistry.grantRole(ORACLE)": {
+     "ok": false,
+     "error": "AccessControlUnauthorizedAccount",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\", \"0x0000000000000000000000000000000000000000000000000000000000000000\""
+    },
+    "ProvenanceRegistry.registerArticle (unregistered publisher)": {
+     "ok": false,
+     "error": "PublisherNotRegistered",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\""
+    }
+   }
+  },
+  {
+   "id": "A2",
+   "name": "Підроблений оракул і підроблені оцінки",
+   "component": "оракул/CredibilityOracle",
+   "stride": "Spoofing, Tampering",
+   "outcome": "blocked",
+   "detail": "чужий підпис: InvalidSigner; змінена оцінка під справжнім підписом: InvalidSigner; інший хеш входу: InputHashMismatch; невідома версія моделі: InactiveModelVersion; оцінка 150: ScoreOutOfRange",
+   "calls": {
+    "foreignSigner": {
+     "ok": false,
+     "error": "InvalidSigner",
+     "args": "\"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\""
+    },
+    "tamperedScore": {
+     "ok": false,
+     "error": "InvalidSigner",
+     "args": "\"0xeDf48E7384951431413d5F28AF716c8D7562F4fb\""
+    },
+    "wrongInputHash": {
+     "ok": false,
+     "error": "InputHashMismatch",
+     "args": "\"0x3cfcd47974ad15c7d82cd159e7ba5eaf70ef294354c55fd5b4fdcd72d8659c6f\", \"0x4ee27dec20c71e075b35b9413707ac95fe1319412bceff9ab065550e42324a43\""
+    },
+    "unknownVersion": {
+     "ok": false,
+     "error": "InactiveModelVersion",
+     "args": "7"
+    },
+    "outOfRange": {
+     "ok": false,
+     "error": "ScoreOutOfRange",
+     "args": "150"
+    }
+   }
+  },
+  {
+   "id": "A3",
+   "name": "Повторна відправка результату і підпису",
+   "component": "CredibilityOracle/ProvenanceRegistry",
+   "stride": "Tampering, Repudiation",
+   "outcome": "blocked",
+   "detail": "той самий підпис: ScoreAlreadySubmitted; повтор submitScore: ScoreAlreadySubmitted; підпис на іншу статтю: InvalidSigner; прострочений: SignatureExpired; повторна реєстрація хешу: ArticleAlreadyExists",
+   "calls": {
+    "first": {
+     "ok": true,
+     "gas": 155617,
+     "logs": 2
+    },
+    "replaySame": {
+     "ok": false,
+     "error": "ScoreAlreadySubmitted",
+     "args": "0"
+    },
+    "replayDirect": {
+     "ok": false,
+     "error": "ScoreAlreadySubmitted",
+     "args": "0"
+    },
+    "replayOther": {
+     "ok": false,
+     "error": "InvalidSigner",
+     "args": "\"0x7E02D060ba822dF06EBED1689B4097d8B1966f9F\""
+    },
+    "expired": {
+     "ok": false,
+     "error": "SignatureExpired",
+     "args": "1797671973"
+    },
+    "dupArticle": {
+     "ok": false,
+     "error": "ArticleAlreadyExists",
+     "args": "\"0x7ee2b94682f5338e65463c84693028cb101e716eea417732741b5afa8f2fcf48\""
+    }
+   }
+  },
+  {
+   "id": "A4",
+   "name": "Повторне входження у виплату",
+   "component": "VerificationMarket",
+   "stride": "Tampering, Elevation of privilege",
+   "outcome": "blocked",
+   "detail": "спроб повторного входу 1, успішних: false; виплачено 0.0025 ETH (очікувано 0.0025); друга спроба: AlreadyClaimed",
+   "calls": {
+    "claim": {
+     "ok": true,
+     "gas": 124671,
+     "logs": 1
+    },
+    "second": {
+     "ok": false,
+     "error": "AlreadyClaimed"
+    },
+    "withdraw": {
+     "ok": true,
+     "gas": 78344,
+     "logs": 1
+    },
+    "paidWei": "2500000000000000",
+    "expectedWei": "2500000000000000"
+   }
+  },
+  {
+   "id": "A5",
+   "name": "Зловживання адміністратора (інсайдер)",
+   "component": "ProvenanceRegistry/ролі",
+   "stride": "Tampering, Repudiation",
+   "outcome": "partially",
+   "detail": "переписати оцінку: ScoreAlreadySubmitted; відкотити вердикт: InvalidTransition; змінити хеш/автора/час: функції немає. АЛЕ: адміністратор видав собі STATUS_ROLE/MARKET_ROLE і встановив вердикт (true) та репутацію (true) — це видно в подіях RoleGranted (6) і ArticleStatusChanged",
+   "calls": {
+    "overwriteScore": {
+     "ok": false,
+     "error": "ScoreAlreadySubmitted",
+     "args": "0"
+    },
+    "forceVerdict": {
+     "ok": true,
+     "gas": 33853,
+     "logs": 1
+    },
+    "reputation": {
+     "ok": true,
+     "gas": 31655,
+     "logs": 1
+    },
+    "rewindVerdict": {
+     "ok": false,
+     "error": "InvalidTransition",
+     "args": "0, 4, 3"
+    },
+    "editArticleFunctionExists": {
+     "ok": false,
+     "functions": [
+      "DEFAULT_ADMIN_ROLE",
+      "MARKET_ROLE",
+      "MAX_NAME_LENGTH",
+      "MAX_PAGE",
+      "STATUS_ROLE",
+      "articleCount",
+      "articleExists",
+      "getArticle",
+      "getArticles",
+      "getPublisher",
+      "getRoleAdmin",
+      "grantRole",
+      "hasRole",
+      "isTransitionAllowed",
+      "pause",
+      "paused",
+      "registerArticle",
+      "registerPublisher",
+      "renounceRole",
+      "revokeRole",
+      "setStatus",
+      "supportsInterface",
+      "unpause",
+      "updateReputation",
+      "verifyProvenance"
+     ]
+    }
+   },
+   "roleGrantedEvents": 6
+  },
+  {
+   "id": "A6",
+   "name": "Атака Сивіли (10 акаунтів замість одного)",
+   "component": "VerificationMarket",
+   "stride": "Spoofing",
+   "outcome": "blocked",
+   "detail": "вага 10 акаунтів по 0,001 ETH = 0.01, одного акаунта 0,01 ETH = 0.01: розбиття не дає переваги (лише витрати на газ: 10 ставок замість однієї)",
+   "weights": {
+    "sybil": "10000000000000000",
+    "single": "10000000000000000"
+   }
+  },
+  {
+   "id": "A7",
+   "name": "Кит + випередження (ставка після перегляду пулів)",
+   "component": "VerificationMarket",
+   "stride": "Tampering (економічна)",
+   "outcome": "succeeded",
+   "detail": "атакувальник побачив пул 0,02 ETH і поставив 0.020000000000000001 ETH проти 5 чесних учасників — вердикт визначила одна ставка (outcome=2). Прийнятий ризик прототипу; захист — commit-reveal, ліміт частки ставки",
+   "calls": {
+    "stake": {
+     "ok": true,
+     "gas": 72238,
+     "logs": 1
+    }
+   }
+  },
+  {
+   "id": "A8",
+   "name": "Привласнення чужої статті (копія / копія зі зміною 1 символу)",
+   "component": "ProvenanceRegistry",
+   "stride": "Spoofing, Repudiation",
+   "outcome": "partially",
+   "detail": "точна копія: ArticleAlreadyExists; копія з іншими пробілами: ArticleAlreadyExists (нормалізація); зміна одного символу: прийнято — хеш інший. Пріоритет доводиться часом блоку оригіналу",
+   "calls": {
+    "exact": {
+     "ok": false,
+     "error": "ArticleAlreadyExists",
+     "args": "\"0xaff98c3fac580dafc4802358f6503c538f972b5e468aafb62956ede5a1548053\""
+    },
+    "whitespace": {
+     "ok": false,
+     "error": "ArticleAlreadyExists",
+     "args": "\"0xaff98c3fac580dafc4802358f6503c538f972b5e468aafb62956ede5a1548053\""
+    },
+    "oneChar": {
+     "ok": true,
+     "gas": 132283,
+     "logs": 2
+    }
+   }
+  },
+  {
+   "id": "A9",
+   "name": "Пауза не заморожує кошти учасників",
+   "component": "VerificationMarket",
+   "stride": "Denial of service",
+   "outcome": "blocked",
+   "detail": "під паузою: finalize OK, claimReward OK, нова ставка EnforcedPause, нова стаття EnforcedPause",
+   "calls": {
+    "fin": {
+     "ok": true,
+     "gas": 105758,
+     "logs": 3
+    },
+    "claim": {
+     "ok": true,
+     "gas": 71193,
+     "logs": 1
+    },
+    "newStake": {
+     "ok": false,
+     "error": "EnforcedPause"
+    },
+    "newArticle": {
+     "ok": false,
+     "error": "EnforcedPause"
+    }
+   }
+  }
+ ],
+ "attacks_offchain": [
+  {
+   "id": "B1",
+   "name": "Підміна файлу у сховищі",
+   "component": "сховище (IPFS)",
+   "stride": "Tampering",
+   "outcome": "blocked",
+   "detail": "API /integrity: ok=False (cid_digest=True; store_bytes=False; text_hash=False; score_input=None; explanation=None; model_hash=None); /content -> HTTP 409; оракул: статус 'failed', причина 'text unavailable or altered: content of bafkreib2u3bluenaeobkgzhnb3lugnrwes7ijav'; оцінку в ланцюг не записано: True",
+   "integrity": {
+    "articleId": 6331,
+    "ok": false,
+    "steps": [
+     {
+      "name": "cid_digest",
+      "ok": true,
+      "detail": "keccak256(CID from the event) equals cidDigest in the registry"
+     },
+     {
+      "name": "store_bytes",
+      "ok": false,
+      "detail": "stored bytes do NOT hash to their CID: the file was altered"
+     },
+     {
+      "name": "text_hash",
+      "ok": false,
+      "detail": "cannot be checked without the text"
+     },
+     {
+      "name": "score_input",
+      "ok": null,
+      "detail": "article has no score yet"
+     },
+     {
+      "name": "explanation",
+      "ok": null,
+      "detail": "article has no score yet"
+     },
+     {
+      "name": "model_hash",
+      "ok": null,
+      "detail": "article has no score yet"
+     }
+    ]
+   },
+   "oracle_state": {
+    "attempts": 0,
+    "contentCID": "bafkreib2u3bluenaeobkgzhnb3lugnrwes7ijavqmr5vgouy3baof5nzt4",
+    "error": "text unavailable or altered: content of bafkreib2u3bluenaeobkgzhnb3lugnrwes7ijavqmr5vgouy3baof5nzt4 does not match its CID",
+    "status": "failed"
+   },
+   "content_http": 409
+  },
+  {
+   "id": "B2",
+   "name": "Аномальні вхідні дані для моделі",
+   "component": "API / модель",
+   "stride": "Tampering, DoS",
+   "outcome": "partially",
+   "detail": "відхилено 9/11; прийнято й оцінено: one_word_x1000 (оцінка 96), html_script (оцінка 88)",
+   "cases": {
+    "empty": {
+     "http": 422,
+     "codes": null,
+     "fakeProbability": null
+    },
+    "short": {
+     "http": 422,
+     "codes": null,
+     "fakeProbability": null
+    },
+    "cyrillic": {
+     "http": 422,
+     "codes": null,
+     "fakeProbability": null
+    },
+    "huge_250k": {
+     "http": 422,
+     "codes": null,
+     "fakeProbability": null
+    },
+    "one_word_x1000": {
+     "http": 200,
+     "codes": null,
+     "fakeProbability": 96
+    },
+    "html_script": {
+     "http": 200,
+     "codes": null,
+     "fakeProbability": 88
+    },
+    "binary_like": {
+     "http": 422,
+     "codes": null,
+     "fakeProbability": null
+    },
+    "emoji_only": {
+     "http": 422,
+     "codes": null,
+     "fakeProbability": null
+    },
+    "numbers_only": {
+     "http": 422,
+     "codes": null,
+     "fakeProbability": null
+    },
+    "wrong_type": {
+     "http": 422
+    },
+    "malformed_json": {
+     "http": 422
+    }
+   }
+  },
+  {
+   "id": "B3",
+   "name": "Підміна файлу моделі на сервері оракула",
+   "component": "оракул",
+   "stride": "Tampering",
+   "outcome": "blocked",
+   "detail": "FATAL model file sha256 abababababababababababababababababababababababababababababababab is not an active on-chain model version (1 versions registered); register it with `python -m oracle.register_model`"
+  },
+  {
+   "id": "B4",
+   "name": "Компрометація ключа оракула (аналіз за A2/A3)",
+   "component": "оракул",
+   "stride": "Spoofing",
+   "outcome": "partially",
+   "detail": "з ключем ORACLE_ROLE можна записати довільну оцінку для ще не оціненої статті (контракт перевіряє лише хеш входу і версію моделі, а не правильність інференсу); вже записані оцінки змінити не можна (ScoreAlreadySubmitted); виявлення — повторне обчислення з моделі за modelHash; реакція — setOracle (заміна ключа) адміністратором"
+  }
+ ],
+ "failures": [
+  {
+   "id": "F1",
+   "name": "Оракул недоступний",
+   "articles": 5,
+   "status_while_down": [
+    "Registered",
+    "Registered",
+    "Registered",
+    "Registered",
+    "Registered"
+   ],
+   "recovered": true,
+   "recovery_s_after_restart": 3.4600918292999268,
+   "lost": 0,
+   "user_sees": "статус Registered, оцінки ще немає (екран «Рішення моделі»: очікування оракула)"
+  },
+  {
+   "id": "F2",
+   "name": "Сховище недоступне для оракула",
+   "articles": 3,
+   "oracle_status_during_outage": {
+    "6337": "failed",
+    "6338": "failed",
+    "6339": "failed"
+   },
+   "scored_after_plain_restart": 0,
+   "scored_after_retry_failed": 3,
+   "recovery_s_with_retry_failed": 3.434770345687866,
+   "lost": 0,
+   "finding": "відсутній файл класифікується як постійна помилка (Permanent): після повернення сховища потрібен ручний --retry-failed"
+  },
+  {
+   "id": "F3",
+   "name": "Сховище недоступне для API (завантаження тексту)",
+   "upload": {
+    "http": 500,
+    "body": "Internal Server Error"
+   },
+   "finding": "до транзакції справа не доходить: користувач не платить газ за статтю без файлу; але відповідь — загальна 500 без пояснення"
+  },
+  {
+   "id": "F4",
+   "name": "RPC-вузол недоступний для оракула",
+   "oracle_process_alive_during_outage": false,
+   "recovered": true,
+   "recovery_s": 3.4432055950164795,
+   "lost": 0,
+   "log_tail": [
+    "{\"ts\": \"2026-12-19T09:16:26Z\", \"level\": \"INFO\", \"event\": \"model_version_resolved\", \"versionId\": 1, \"modelSha256\": \"4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd\"}",
+    "{\"ts\": \"2026-12-19T09:16:26Z\", \"level\": \"INFO\", \"event\": \"article_scored\", \"articleId\": 6340, \"latencyMs\": 71, \"status\": \"scored\", \"fakeProbability\": 1, \"versionId\": 1, \"tx\": \"0xfd36bd648e8ad6d494172d713b6fb7b8ed7bf2dc0892b80b3f9bddf14ac179fd\", \"gasUsed\": 150136, \"explanationCID\": \"bafkreicrdzqxeedy3kx6fsmj5h56b3ee3kvlrhuiorpqnhf6262corghcq\", \"inferMs\": 25.0}",
+    "{\"ts\": \"2026-12-19T09:16:26Z\", \"level\": \"INFO\", \"event\": \"article_scored\", \"articleId\": 6341, \"latencyMs\": 61, \"status\": \"scored\", \"fakeProbability\": 3, \"versionId\": 1, \"tx\": \"0xc8ed9d36028bae941358b776654c91ddadbaa1bc765a81eb03ce5d5d20a66b2f\", \"gasUsed\": 150136, \"explanationCID\": \"bafkreice5zrnaywbujj6qcraj33uh5hj2qtpikhowm2objx6qniei3twou\", \"inferMs\": 15.8}"
+   ]
+  },
+  {
+   "id": "F5",
+   "name": "Відхилена транзакція",
+   "duplicate": "('execution reverted: Error: VM Exception while processing transaction: reverted with custom error \\'ArticleAlreadyExists(\"0xc002ba01e9e66eeca4db7938c262ce70cf8",
+   "unregistered_publisher": "('execution reverted: Error: VM Exception while processing transaction: reverted with custom error \\'PublisherNotRegistered(\"0xb80b60e35D374d20FC5eEF86cd2De9382",
+   "articles_count_unchanged": true,
+   "user_sees": "frontend/src/lib/errors.js розшифровує назву помилки (ArticleAlreadyExists, PublisherNotRegistered) у зрозуміле повідомлення"
+  }
+ ],
+ "ml_robust": {
+  "dropout|0.0|baseline": {
+   "mean": 0.9195922989807475,
+   "sd": 0
+  },
+  "dropout|0.0|logreg": {
+   "mean": 0.9540229885057471,
+   "sd": 0
+  },
+  "dropout|0.0|mlp": {
+   "mean": 0.9432213209733488,
+   "sd": 0
+  },
+  "dropout|0.1|baseline": {
+   "mean": 0.9193136284810489,
+   "sd": 0.003140600380439498
+  },
+  "dropout|0.1|logreg": {
+   "mean": 0.9495422545556953,
+   "sd": 0.001776572238052586
+  },
+  "dropout|0.1|mlp": {
+   "mean": 0.9399823264488115,
+   "sd": 0.0029214433727771756
+  },
+  "dropout|0.2|baseline": {
+   "mean": 0.9173916605773487,
+   "sd": 0.005160445784571633
+  },
+  "dropout|0.2|logreg": {
+   "mean": 0.94669792194573,
+   "sd": 0.004901506686946764
+  },
+  "dropout|0.2|mlp": {
+   "mean": 0.9377801306422013,
+   "sd": 0.0026383390822011417
+  },
+  "dropout|0.3|baseline": {
+   "mean": 0.9112924752791093,
+   "sd": 0.005480293023398127
+  },
+  "dropout|0.3|logreg": {
+   "mean": 0.9441586683539722,
+   "sd": 0.0026359378405296516
+  },
+  "dropout|0.3|mlp": {
+   "mean": 0.9365448728924362,
+   "sd": 0.006248952062882332
+  },
+  "dropout|0.5|baseline": {
+   "mean": 0.9021361295193885,
+   "sd": 0.004963638507960941
+  },
+  "dropout|0.5|logreg": {
+   "mean": 0.9318620586156474,
+   "sd": 0.003375222212378237
+  },
+  "dropout|0.5|mlp": {
+   "mean": 0.9246100104650687,
+   "sd": 0.006354028549514988
+  },
+  "dropout|0.7|baseline": {
+   "mean": 0.8908431492548863,
+   "sd": 0.005760305971970791
+  },
+  "dropout|0.7|logreg": {
+   "mean": 0.900467385537292,
+   "sd": 0.007415373905465533
+  },
+  "dropout|0.7|mlp": {
+   "mean": 0.9095746073684058,
+   "sd": 0.0078279886815268
+  },
+  "truncate|0.0|baseline": {
+   "mean": 0.9195922989807475,
+   "sd": 0
+  },
+  "truncate|0.0|logreg": {
+   "mean": 0.9540229885057471,
+   "sd": 0
+  },
+  "truncate|0.0|mlp": {
+   "mean": 0.9432213209733488,
+   "sd": 0
+  },
+  "truncate|0.1|baseline": {
+   "mean": 0.9074285714285715,
+   "sd": 0
+  },
+  "truncate|0.1|logreg": {
+   "mean": 0.9473684210526315,
+   "sd": 0
+  },
+  "truncate|0.1|mlp": {
+   "mean": 0.9298043728423475,
+   "sd": 0
+  },
+  "truncate|0.2|baseline": {
+   "mean": 0.9103291713961408,
+   "sd": 0
+  },
+  "truncate|0.2|logreg": {
+   "mean": 0.9484536082474226,
+   "sd": 0
+  },
+  "truncate|0.2|mlp": {
+   "mean": 0.9321058688147296,
+   "sd": 0
+  },
+  "truncate|0.3|baseline": {
+   "mean": 0.9047619047619048,
+   "sd": 0
+  },
+  "truncate|0.3|logreg": {
+   "mean": 0.9431818181818182,
+   "sd": 0
+  },
+  "truncate|0.3|mlp": {
+   "mean": 0.9344073647871116,
+   "sd": 0
+  },
+  "truncate|0.5|baseline": {
+   "mean": 0.9066059225512528,
+   "sd": 0
+  },
+  "truncate|0.5|logreg": {
+   "mean": 0.9274725274725275,
+   "sd": 0
+  },
+  "truncate|0.5|mlp": {
+   "mean": 0.9255079006772009,
+   "sd": 0
+  },
+  "truncate|0.7|baseline": {
+   "mean": 0.9053591790193842,
+   "sd": 0
+  },
+  "truncate|0.7|logreg": {
+   "mean": 0.9061488673139159,
+   "sd": 0
+  },
+  "truncate|0.7|mlp": {
+   "mean": 0.9237668161434978,
+   "sd": 0
+  },
+  "typo|0.0|baseline": {
+   "mean": 0.9195922989807475,
+   "sd": 0
+  },
+  "typo|0.0|logreg": {
+   "mean": 0.9540229885057471,
+   "sd": 0
+  },
+  "typo|0.0|mlp": {
+   "mean": 0.9432213209733488,
+   "sd": 0
+  },
+  "typo|0.1|baseline": {
+   "mean": 0.9130851582387757,
+   "sd": 0.004239548990880247
+  },
+  "typo|0.1|logreg": {
+   "mean": 0.9496508813444904,
+   "sd": 0.0019007400398189207
+  },
+  "typo|0.1|mlp": {
+   "mean": 0.9355817976190516,
+   "sd": 0.005370557820478456
+  },
+  "typo|0.2|baseline": {
+   "mean": 0.9034478806452095,
+   "sd": 0.0038037469892665075
+  },
+  "typo|0.2|logreg": {
+   "mean": 0.9427687086161662,
+   "sd": 0.0032516629307135824
+  },
+  "typo|0.2|mlp": {
+   "mean": 0.9335555387638721,
+   "sd": 0.004613076625725635
+  },
+  "typo|0.3|baseline": {
+   "mean": 0.8911551204261107,
+   "sd": 0.002836184630847363
+  },
+  "typo|0.3|logreg": {
+   "mean": 0.9389449884361645,
+   "sd": 0.003978375049275631
+  },
+  "typo|0.3|mlp": {
+   "mean": 0.9227392922298527,
+   "sd": 0.005029701485401652
+  },
+  "typo|0.5|baseline": {
+   "mean": 0.8557714410156299,
+   "sd": 0.006973028542420824
+  },
+  "typo|0.5|logreg": {
+   "mean": 0.913973453156995,
+   "sd": 0.0028674355762201946
+  },
+  "typo|0.5|mlp": {
+   "mean": 0.8920971601562976,
+   "sd": 0.0035530965729688863
+  },
+  "typo|0.7|baseline": {
+   "mean": 0.7899351578828469,
+   "sd": 0.003995264658442011
+  },
+  "typo|0.7|logreg": {
+   "mean": 0.8589378899787238,
+   "sd": 0.006380480894387333
+  },
+  "typo|0.7|mlp": {
+   "mean": 0.8150455674332298,
+   "sd": 0.008321490116203752
+  }
+ },
+ "ml_robust_liar": {
+  "baseline": {
+   "precision": 0.4539895165987187,
+   "recall": 0.2750044099488446,
+   "f1": 0.34252444249148634,
+   "roc_auc": 0.5100637899992575,
+   "pr_auc": 0.45454974135718007,
+   "accuracy": 0.5337332502337176
+  },
+  "logreg": {
+   "precision": 0.4368003256665988,
+   "recall": 0.7571000176397954,
+   "f1": 0.5539851565020975,
+   "roc_auc": 0.49615301339859,
+   "pr_auc": 0.44759264673392474,
+   "accuracy": 0.4615923963851667
+  },
+  "mlp": {
+   "precision": 0.4429818484134682,
+   "recall": 0.5639442582466043,
+   "f1": 0.4961974235604532,
+   "roc_auc": 0.5027470898583286,
+   "pr_auc": 0.44890072862284863,
+   "accuracy": 0.49423496416329077
+  }
+ },
+ "ml_curve": {
+  "0.05|baseline": {
+   "n": 248.6,
+   "f1": 0.8577390837617928,
+   "sd": 0.019304061570548165
+  },
+  "0.05|logreg": {
+   "n": 248.6,
+   "f1": 0.8901740044907424,
+   "sd": 0.009328614410979458
+  },
+  "0.1|baseline": {
+   "n": 500.4,
+   "f1": 0.869803711114013,
+   "sd": 0.013680576152015643
+  },
+  "0.1|logreg": {
+   "n": 500.4,
+   "f1": 0.9012760924535469,
+   "sd": 0.00632570220057477
+  },
+  "0.2|baseline": {
+   "n": 1000,
+   "f1": 0.9029410709297716,
+   "sd": 0.009111592427348492
+  },
+  "0.2|logreg": {
+   "n": 1000,
+   "f1": 0.9263040640262781,
+   "sd": 0.0045975180050005565
+  },
+  "0.3|baseline": {
+   "n": 1504.6,
+   "f1": 0.9091722095147595,
+   "sd": 0.0037993804658255324
+  },
+  "0.3|logreg": {
+   "n": 1504.6,
+   "f1": 0.9343661612033184,
+   "sd": 0.002284548644848566
+  },
+  "0.5|baseline": {
+   "n": 2504.4,
+   "f1": 0.9154870663140071,
+   "sd": 0.002623577538946539
+  },
+  "0.5|logreg": {
+   "n": 2504.4,
+   "f1": 0.9434763615981834,
+   "sd": 0.0029153790156342943
+  },
+  "0.7|baseline": {
+   "n": 3502.4,
+   "f1": 0.9183107790726946,
+   "sd": 0.004322165975709031
+  },
+  "0.7|logreg": {
+   "n": 3502.4,
+   "f1": 0.9474876847290641,
+   "sd": 0.00381676612387274
+  },
+  "1.0|baseline": {
+   "n": 5008,
+   "f1": 0.9195922989807475,
+   "sd": 0
+  },
+  "1.0|logreg": {
+   "n": 5008,
+   "f1": 0.9540229885057471,
+   "sd": 0
+  }
+ },
+ "central_load": {
+  "10": {
+   "tput_mean": 36.94267316587357,
+   "tput_sd": 5.845848806025227,
+   "p50": 0.1951907000000574,
+   "fail": 0
+  },
+  "50": {
+   "tput_mean": 34.54261517428633,
+   "tput_sd": 4.278206342917929,
+   "p50": 0.9841413600000124,
+   "fail": 0
+  },
+  "100": {
+   "tput_mean": 37.12408419913346,
+   "tput_sd": 4.762524367563894,
+   "p50": 1.7947090200000275,
+   "fail": 0
+  },
+  "200": {
+   "tput_mean": 38.21055671256523,
+   "tput_sd": 2.51360142661853,
+   "p50": 3.494562640000004,
+   "fail": 0
+  }
+ },
+ "costs": {
+  "eth_usd": 1567.49,
+  "gwei": {
+   "ethereum-mainnet (поточна)": 0.0688483225,
+   "ethereum-mainnet (1 gwei)": 1.0,
+   "ethereum-mainnet (10 gwei, пік)": 10.0
+  },
+  "l2_exec_gwei": {
+   "arbitrum-one": 0.02002,
+   "base-mainnet": 0.0063788335,
+   "optimism-mainnet": 0.001004231
+  },
+  "article_registration_usd": {
+   "ethereum-mainnet (поточна)": 0.03050170268523561,
+   "ethereum-mainnet (1 gwei)": 0.44302753615,
+   "ethereum-mainnet (10 gwei, пік)": 4.4302753615,
+   "arbitrum-one": 0.008895588356723001,
+   "base-mainnet": 0.0028327473147580235,
+   "optimism-mainnet": 0.0004541274767778399,
+   "gas": 282635.0
+  },
+  "full_cycle_usd": {
+   "ethereum-mainnet (поточна)": 0.08616527311358906,
+   "ethereum-mainnet (1 gwei)": 1.25152320325,
+   "ethereum-mainnet (10 gwei, пік)": 12.5152320325,
+   "arbitrum-one": 0.02513031283942216,
+   "base-mainnet": 0.00799931113996564,
+   "optimism-mainnet": 0.0012787637909965175,
+   "gas": 798425.0
+  },
+  "monthly_usd": {
+   "ethereum-mainnet (поточна)": {
+    "article_only_usd": 915.0510805570683,
+    "full_cycle_usd": 2584.9581934076714
+   },
+   "ethereum-mainnet (1 gwei)": {
+    "article_only_usd": 13290.8260845,
+    "full_cycle_usd": 37545.696097500004
+   },
+   "ethereum-mainnet (10 gwei, пік)": {
+    "article_only_usd": 132908.26084499998,
+    "full_cycle_usd": 375456.960975
+   },
+   "arbitrum-one": {
+    "article_only_usd": 266.86765070169,
+    "full_cycle_usd": 753.9093851826648
+   },
+   "base-mainnet": {
+    "article_only_usd": 84.9824194427407,
+    "full_cycle_usd": 239.9793341989692
+   },
+   "optimism-mainnet": {
+    "article_only_usd": 13.623824303335196,
+    "full_cycle_usd": 38.362913729895524
+   }
+  },
+  "fixed_monthly_usd": {
+   "VPS 2 vCPU/4 GB (оракул + API + індекс)": 12.0,
+   "IPFS-пінінг 1000 статей/добу x ~6 КБ ≈ 0,2 ГБ/міс": 0.0,
+   "RPC-провайдер (безкоштовний тариф до ~100 тис. запитів/добу)": 0.0
+  },
+  "per_op": {
+   "registerArticle": {
+    "gas": 132523.0,
+    "calldata_bytes": 434,
+    "ethereum-mainnet (поточна)": 0.014301757195518882,
+    "ethereum-mainnet (1 gwei)": 0.20772847727000002,
+    "ethereum-mainnet (10 gwei, пік)": 2.0772847727,
+    "arbitrum-one": 0.0041729255743454,
+    "arbitrum-one (L1-частка)": 1.42014594e-05,
+    "base-mainnet": 0.0013286871797094136,
+    "base-mainnet (L1-частка)": 3.62180999554919e-06,
+    "optimism-mainnet": 0.00021355860171092138,
+    "optimism-mainnet (L1-частка)": 4.95122525359201e-06
+   },
+   "submitScore": {
+    "gas": 150112.0,
+    "calldata_bytes": 370,
+    "ethereum-mainnet (поточна)": 0.01619994548971673,
+    "ethereum-mainnet (1 gwei)": 0.23529905888000002,
+    "ethereum-mainnet (10 gwei, пік)": 2.3529905888,
+    "arbitrum-one": 0.0047226627823776,
+    "arbitrum-one (L1-частка)": 1.1975623599999999e-05,
+    "base-mainnet": 0.0015040601350486097,
+    "base-mainnet (L1-частка)": 3.1266157463933104e-06,
+    "optimism-mainnet": 0.0002405688750669185,
+    "optimism-mainnet (L1-частка)": 4.27426586879722e-06
+   },
+   "openRound": {
+    "gas": 91257.0,
+    "calldata_bytes": 146,
+    "ethereum-mainnet (поточна)": 0.009848369387890908,
+    "ethereum-mainnet (1 gwei)": 0.14304443493000002,
+    "ethereum-mainnet (10 gwei, пік)": 1.4304443493,
+    "arbitrum-one": 0.00287095884373624,
+    "arbitrum-one (L1-частка)": 7.20925643764e-06,
+    "base-mainnet": 0.0009138423319878836,
+    "base-mainnet (L1-частка)": 1.38569846782949e-06,
+    "optimism-mainnet": 0.00014554398646393098,
+    "optimism-mainnet (L1-частка)": 1.89433052974215e-06
+   },
+   "stake": {
+    "gas": 89243.5,
+    "calldata_bytes": 178,
+    "ethereum-mainnet (поточна)": 0.009631074366549877,
+    "ethereum-mainnet (1 gwei)": 0.139888293815,
+    "ethereum-mainnet (10 gwei, пік)": 1.39888293815,
+    "arbitrum-one": 0.00280912660178782,
+    "arbitrum-one (L1-частка)": 8.56295961152e-06,
+    "base-mainnet": 0.0008939574304373722,
+    "base-mainnet (L1-частка)": 1.63329559240743e-06,
+    "optimism-mainnet": 0.00014271297140905457,
+    "optimism-mainnet (L1-частка)": 2.23281022292329e-06
+   },
+   "finalize": {
+    "gas": 105770.0,
+    "calldata_bytes": 146,
+    "ethereum-mainnet (поточна)": 0.01141459866264748,
+    "ethereum-mainnet (1 gwei)": 0.16579341730000002,
+    "ethereum-mainnet (10 gwei, пік)": 1.657934173,
+    "arbitrum-one": 0.0033264035215295196,
+    "arbitrum-one (L1-частка)": 7.21930718352e-06,
+    "base-mainnet": 0.001058954302820549,
+    "base-mainnet (L1-частка)": 1.38569846782949e-06,
+    "optimism-mainnet": 0.00016838921977833845,
+    "optimism-mainnet (L1-частка)": 1.89433052974215e-06
+   },
+   "claimReward": {
+    "gas": 70138.0,
+    "calldata_bytes": 178,
+    "ethereum-mainnet (поточна)": 0.0075692268223576525,
+    "ethereum-mainnet (1 gwei)": 0.10994061362,
+    "ethereum-mainnet (10 gwei, пік)": 1.0994061362,
+    "arbitrum-one": 0.00220955445692888,
+    "arbitrum-one (L1-частка)": 8.54337225648e-06,
+    "base-mainnet": 0.0007029261647622197,
+    "base-mainnet (L1-частка)": 1.63329559240743e-06,
+    "optimism-mainnet": 0.00011263858257914951,
+    "optimism-mainnet (L1-частка)": 2.23281022292329e-06
+   }
+  }
+ }
+}

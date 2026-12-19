@@ -1,0 +1,13 @@
+node_modules
+frontend/node_modules
+frontend/dist
+artifacts
+cache
+typechain-types
+deployments
+offchain-data
+oracle/state.json
+oracle/logs
+**/__pycache__
+.pytest_cache
+reports/e2e

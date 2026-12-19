@@ -1,0 +1,42 @@
+[
+  {
+    "step": "01_connected_reader_view",
+    "note": "wallet connected; no publisher role yet"
+  },
+  {
+    "step": "02_publisher_registered",
+    "note": "tx ['0x5f3f290c5fb810be3c36cfe5901897b5f0542879f785afe34f7606e39c8598d5']"
+  },
+  {
+    "step": "03_preview_without_chain",
+    "note": "model preview, nothing written"
+  },
+  {
+    "step": "04_article_registered",
+    "note": "article #0, txs ['0xe43de8abaa6378cc8399bad36319be3bf39b2f0ad9332d4b19f3e52091af716a', '0x5f3f290c5fb810be3c36cfe5901897b5f0542879f785afe34f7606e39c8598d5']"
+  },
+  {
+    "step": "05_model_decision",
+    "note": "score, confidence, factors, tx links"
+  },
+  {
+    "step": "06_integrity_ok",
+    "note": "all six links verified"
+  },
+  {
+    "step": "07_audit_trail",
+    "note": "history read directly from chain events"
+  },
+  {
+    "step": "08_negative_bad_input",
+    "note": "Текст не підходить для моделі, транзакцію не надіслано: |  | Текст закороткий: модель навчена на повних статтях, потрібно щонайменше 200 символів. | У тексті замало слів: потрібно щонайменше 40. | Модель підтримує лише англомовні тексти: більшість літер не латиниця."
+  },
+  {
+    "step": "09_negative_tampered_file",
+    "note": "integrity check exposes the replaced file"
+  },
+  {
+    "step": "10_negative_no_role",
+    "note": "Гаманець 0x9965…A4dc не має потрібної ролі для цієї дії."
+  }
+]

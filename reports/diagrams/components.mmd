@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph Browser["Браузер користувача"]
+        direction LR
+        UI["React-інтерфейс<br/>ролі, статуси транзакцій, аудит"]
+        MM["MetaMask<br/>підпис транзакцій"]
+        UI --> MM
+    end
+    subgraph Off["Позаланцюгова частина (нова в ЛР 3)"]
+        direction LR
+        API["Backend FastAPI<br/>валідація, файли, цілісність,<br/>довідники, аналітика"]
+        ST[("Сховище за CID<br/>тексти, пояснення, картки")]
+        ORC["Сервіс-оракул (web3.py)<br/>повтори, журнал, контрольна точка"]
+        ML["Модель model_v1.joblib<br/>TF-IDF + логістична регресія"]
+        API <--> ST
+        ORC <--> ST
+        ORC --> ML
+    end
+    subgraph Chain["Блокчейн (контракти ЛР 2, без змін)"]
+        direction LR
+        REG["ProvenanceRegistry"]
+        CO["CredibilityOracle"]
+        VM["VerificationMarket"]
+        CO -->|"setStatus"| REG
+        VM --> CO
+        VM --> REG
+    end
+    UI -->|"HTTP /api"| API
+    MM -->|"registerArticle, registerPublisher,<br/>deactivateModelVersion"| Chain
+    UI -.->|"аудит: читання подій напряму"| Chain
+    API -->|"читання стану й подій"| Chain
+    Chain -.->|"подія ArticleRegistered"| ORC
+    ORC -->|"submitScore (ORACLE_ROLE)"| Chain

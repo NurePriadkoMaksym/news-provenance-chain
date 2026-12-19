@@ -1,0 +1,289 @@
+{
+  "assumptions": {
+    "ETH_USD": 2054.82,
+    "L1_NORMAL_GWEI": 0.37,
+    "L1_HIGH_GWEI": 2.0,
+    "ARBITRUM_GWEI": 0.02,
+    "BASE_GWEI": 0.005
+  },
+  "steps": [
+    {
+      "step": "Publisher: registerArticle",
+      "tx": "0x54d0ffba59b67619b81394377a1bdfef55f97de896211c9af230aaca9ed1a842",
+      "block": 15,
+      "gas": 132523,
+      "eth_normal": 4.9033510000000005e-05,
+      "usd_normal": 0.10075503701820002,
+      "eth_high": 0.000265046,
+      "usd_high": 0.5446218217200001
+    },
+    {
+      "step": "Oracle: submitScore",
+      "tx": "0xcea26d24378597ba92875dd428263eb47a14c5df30293cd3fea2a751b167b315",
+      "gas": 150112,
+      "eth_normal": 5.5541440000000006e-05,
+      "usd_normal": 0.11412766174080002,
+      "eth_high": 0.00030022400000000003,
+      "usd_high": 0.6169062796800001
+    },
+    {
+      "step": "Verifier A: openRound",
+      "tx": "0x588110a5d1d0f40e438d7423ae05f1e55a85dc7663acdbf5ae890a72a0e7ca9b",
+      "block": 17,
+      "gas": 91257,
+      "eth_normal": 3.376509e-05,
+      "usd_normal": 0.0693811822338,
+      "eth_high": 0.00018251400000000002,
+      "usd_high": 0.3750334174800001
+    },
+    {
+      "step": "Verifier A: stake Agree (2 x min)",
+      "tx": "0x68d0ae734980679141ecad52d54a6d1a16f7ad4b639ace40b849fbb38f56e14b",
+      "block": 18,
+      "gas": 106237,
+      "eth_normal": 3.930769e-05,
+      "usd_normal": 0.08077022756580002,
+      "eth_high": 0.000212474,
+      "usd_high": 0.4365958246800001
+    },
+    {
+      "step": "Verifier B: stake Disagree (1 x min)",
+      "tx": "0x7bfb1385211ce2ffb0e9dfc571d7e249b7a64e658a4bccc9132fd53cb58c559f",
+      "block": 19,
+      "gas": 72250,
+      "eth_normal": 2.6732500000000002e-05,
+      "usd_normal": 0.05493047565000001,
+      "eth_high": 0.00014450000000000002,
+      "usd_high": 0.29692149000000007
+    },
+    {
+      "step": "Anyone: finalize",
+      "tx": "0x66c2878c455ebc91e6d1f66981121669e41a1a5bc58e6d70712be169197414e0",
+      "block": 21,
+      "gas": 105770,
+      "eth_normal": 3.9134900000000004e-05,
+      "usd_normal": 0.08041517521800001,
+      "eth_high": 0.00021154000000000002,
+      "usd_high": 0.4346766228000001
+    },
+    {
+      "step": "Verifier A: claimReward",
+      "tx": "0x85972de6c4e0bbc81aede46bc181368d31a7648a455735f67bc1b4f73aa431d4",
+      "block": 22,
+      "gas": 71205,
+      "eth_normal": 2.634585e-05,
+      "usd_normal": 0.054135979497000004,
+      "eth_high": 0.00014241000000000001,
+      "usd_high": 0.29262691620000003
+    },
+    {
+      "step": "Verifier B: claimReward",
+      "tx": "0x5677e7989137cd2f7af5979a8d771f628b51f392a86cca943cc968db5c205ffe",
+      "block": 23,
+      "gas": 69071,
+      "eth_normal": 2.5556270000000003e-05,
+      "usd_normal": 0.05251353472140001,
+      "eth_high": 0.000138142,
+      "usd_high": 0.28385694444000004
+    }
+  ],
+  "total": {
+    "gas": 798425,
+    "eth_normal": 0.00029541725,
+    "usd_normal": 0.607029273645,
+    "eth_high": 0.0015968500000000001,
+    "usd_high": 3.2812393170000007,
+    "usd_arbitrum": 0.03281239317,
+    "usd_base": 0.0082030982925
+  },
+  "functions": [
+    {
+      "contract": "CredibilityOracle",
+      "function": "deactivateModelVersion",
+      "min": "-",
+      "max": "-",
+      "avg": 32853,
+      "calls": 3
+    },
+    {
+      "contract": "CredibilityOracle",
+      "function": "pause",
+      "min": "-",
+      "max": "-",
+      "avg": 47041,
+      "calls": 2
+    },
+    {
+      "contract": "CredibilityOracle",
+      "function": "registerModelVersion",
+      "min": "99,004",
+      "max": "116,815",
+      "avg": 113740,
+      "calls": 17
+    },
+    {
+      "contract": "CredibilityOracle",
+      "function": "setOracle",
+      "min": "-",
+      "max": "-",
+      "avg": 58208,
+      "calls": 3
+    },
+    {
+      "contract": "CredibilityOracle",
+      "function": "submitScore",
+      "min": "149,017",
+      "max": "150,112",
+      "avg": 149117,
+      "calls": 46
+    },
+    {
+      "contract": "CredibilityOracle",
+      "function": "submitScoreSigned",
+      "min": "-",
+      "max": "-",
+      "avg": 155653,
+      "calls": 2
+    },
+    {
+      "contract": "CredibilityOracle",
+      "function": "unpause",
+      "min": "-",
+      "max": "-",
+      "avg": 25099,
+      "calls": 2
+    },
+    {
+      "contract": "ProvenanceRegistry",
+      "function": "grantRole",
+      "min": "51,539",
+      "max": "51,551",
+      "avg": 51551,
+      "calls": 44
+    },
+    {
+      "contract": "ProvenanceRegistry",
+      "function": "pause",
+      "min": "-",
+      "max": "-",
+      "avg": 47019,
+      "calls": 1
+    },
+    {
+      "contract": "ProvenanceRegistry",
+      "function": "registerArticle",
+      "min": "130,750",
+      "max": "149,695",
+      "avg": 135130,
+      "calls": 98
+    },
+    {
+      "contract": "ProvenanceRegistry",
+      "function": "registerPublisher",
+      "min": "71,011",
+      "max": "71,119",
+      "avg": 71106,
+      "calls": 16
+    },
+    {
+      "contract": "ProvenanceRegistry",
+      "function": "setStatus",
+      "min": "-",
+      "max": "-",
+      "avg": 33722,
+      "calls": 2
+    },
+    {
+      "contract": "ProvenanceRegistry",
+      "function": "unpause",
+      "min": "-",
+      "max": "-",
+      "avg": 25099,
+      "calls": 1
+    },
+    {
+      "contract": "ProvenanceRegistry",
+      "function": "updateReputation",
+      "min": "-",
+      "max": "-",
+      "avg": 32015,
+      "calls": 2
+    },
+    {
+      "contract": "VerificationMarket",
+      "function": "claimReward",
+      "min": "43,618",
+      "max": "71,193",
+      "avg": 59604,
+      "calls": 70
+    },
+    {
+      "contract": "VerificationMarket",
+      "function": "finalize",
+      "min": "50,265",
+      "max": "105,770",
+      "avg": 98836,
+      "calls": 40
+    },
+    {
+      "contract": "VerificationMarket",
+      "function": "openRound",
+      "min": "76,517",
+      "max": "91,257",
+      "avg": 90410,
+      "calls": 35
+    },
+    {
+      "contract": "VerificationMarket",
+      "function": "pause",
+      "min": "-",
+      "max": "-",
+      "avg": 47085,
+      "calls": 1
+    },
+    {
+      "contract": "VerificationMarket",
+      "function": "stake",
+      "min": "72,025",
+      "max": "106,438",
+      "avg": 89452,
+      "calls": 79
+    },
+    {
+      "contract": "VerificationMarket",
+      "function": "unpause",
+      "min": "-",
+      "max": "-",
+      "avg": 25143,
+      "calls": 1
+    },
+    {
+      "contract": "VerificationMarket",
+      "function": "withdrawStake",
+      "min": "48,824",
+      "max": "48,959",
+      "avg": 48878,
+      "calls": 5
+    }
+  ],
+  "deployments": [
+    {
+      "contract": "CredibilityOracle",
+      "gas": 1771055,
+      "usd_normal": 1.3465037169870002,
+      "usd_high": 7.278398470200001
+    },
+    {
+      "contract": "ProvenanceRegistry",
+      "gas": 1338191,
+      "usd_normal": 1.0174044033294,
+      "usd_high": 5.499483261240001
+    },
+    {
+      "contract": "VerificationMarket",
+      "gas": 2389208,
+      "usd_normal": 1.8164751815472,
+      "usd_high": 9.818784765120002
+    }
+  ]
+}

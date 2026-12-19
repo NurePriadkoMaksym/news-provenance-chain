@@ -1,0 +1,2 @@
+# the ML part is installed together with everything else
+-r ../requirements.txt

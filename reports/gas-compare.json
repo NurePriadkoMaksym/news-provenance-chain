@@ -1,0 +1,23 @@
+[
+  {
+    "function": "registerArticle",
+    "before": 303818,
+    "after": 133807,
+    "saved": 170011,
+    "percent": "56.0"
+  },
+  {
+    "function": "openRound",
+    "before": 91083,
+    "after": 91257,
+    "saved": -174,
+    "percent": "-0.2"
+  },
+  {
+    "function": "stake",
+    "before": 174398,
+    "after": 106237,
+    "saved": 68161,
+    "percent": "39.1"
+  }
+]

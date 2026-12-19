@@ -1,0 +1,55 @@
+{
+  "network": "localhost",
+  "articleId": 3,
+  "cid": "bafkreig65tbhjwly5dg2qjgwzt4owb2vxnbqy52qj3vzfnp5j67fkvc2ye",
+  "steps": [
+    {
+      "step": "Publisher: registerArticle",
+      "tx": "0x54d0ffba59b67619b81394377a1bdfef55f97de896211c9af230aaca9ed1a842",
+      "block": 15,
+      "gas": 132523
+    },
+    {
+      "step": "Oracle: submitScore",
+      "tx": "0xcea26d24378597ba92875dd428263eb47a14c5df30293cd3fea2a751b167b315",
+      "gas": 150112
+    },
+    {
+      "step": "Verifier A: openRound",
+      "tx": "0x588110a5d1d0f40e438d7423ae05f1e55a85dc7663acdbf5ae890a72a0e7ca9b",
+      "block": 17,
+      "gas": 91257
+    },
+    {
+      "step": "Verifier A: stake Agree (2 x min)",
+      "tx": "0x68d0ae734980679141ecad52d54a6d1a16f7ad4b639ace40b849fbb38f56e14b",
+      "block": 18,
+      "gas": 106237
+    },
+    {
+      "step": "Verifier B: stake Disagree (1 x min)",
+      "tx": "0x7bfb1385211ce2ffb0e9dfc571d7e249b7a64e658a4bccc9132fd53cb58c559f",
+      "block": 19,
+      "gas": 72250
+    },
+    {
+      "step": "Anyone: finalize",
+      "tx": "0x66c2878c455ebc91e6d1f66981121669e41a1a5bc58e6d70712be169197414e0",
+      "block": 21,
+      "gas": 105770
+    },
+    {
+      "step": "Verifier A: claimReward",
+      "tx": "0x85972de6c4e0bbc81aede46bc181368d31a7648a455735f67bc1b4f73aa431d4",
+      "block": 22,
+      "gas": 71205
+    },
+    {
+      "step": "Verifier B: claimReward",
+      "tx": "0x5677e7989137cd2f7af5979a8d771f628b51f392a86cca943cc968db5c205ffe",
+      "block": 23,
+      "gas": 69071
+    }
+  ],
+  "totalGas": 798425
+}
