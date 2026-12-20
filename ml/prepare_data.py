@@ -94,7 +94,7 @@ def main():
     log["split_sizes"] = {"train": len(tr), "val": len(va), "test": len(te)}
     log["label_share_fake"] = {n: round(float((p.label == "FAKE").mean()), 4) for n, p in (("train", tr), ("val", va), ("test", te))}
     log["seed"] = SEED
-    (DATA_PROCESSED / "prepare_log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False))
+    (DATA_PROCESSED / "prepare_log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(log, indent=2, ensure_ascii=False))
 
 

@@ -3,7 +3,7 @@ import json
 
 from .common import REPORTS, ROOT
 
-m = json.loads((REPORTS / "metrics.json").read_text())
+m = json.loads((REPORTS / "metrics.json").read_text(encoding="utf-8"))
 prod = next(r for r in m["models"] if r["family"] == m["production_family"])
 ci = prod["ci"]; a = m["artifact"]; e = m["error_analysis"]; liar = m.get("liar"); base = next(r for r in m["models"] if r["family"] == "baseline")
 liar_rows = "\n".join(f"| {r['model']} | {liar['models'][r['family']]['roc_auc']:.3f} | {liar['models'][r['family']]['pr_auc']:.3f} | {liar['models'][r['family']]['f1']:.3f} | {liar['models'][r['family']]['share_predicted_fake']:.2f} |" for r in m["models"]) if liar else ""
@@ -60,5 +60,5 @@ pip install -r ml/requirements.txt
 python -m ml.prepare_data && python -m ml.train && python -m ml.model_card
 ```
 """
-(ROOT / "MODEL_CARD.md").write_text(card)
+(ROOT / "MODEL_CARD.md").write_text(card, encoding="utf-8")
 print(card[:600])

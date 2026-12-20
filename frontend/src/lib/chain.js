@@ -3,9 +3,13 @@
 import { BrowserProvider, Contract, Interface, JsonRpcProvider } from "ethers";
 import registryAbi from "../abi/ProvenanceRegistry.json";
 import oracleAbi from "../abi/CredibilityOracle.json";
+import marketAbi from "../abi/VerificationMarket.json";
 import { decodeError } from "./errors.js";
 
-export const errorInterface = new Interface([...registryAbi, ...oracleAbi.filter((x) => x.type === "error" && !registryAbi.some((y) => y.type === "error" && y.name === x.name))]);
+// One interface for decoding custom errors of all three contracts (registry first; duplicates by name are skipped).
+const seenErrors = new Set(registryAbi.filter((x) => x.type === "error").map((x) => x.name));
+const extraErrors = [...oracleAbi, ...marketAbi].filter((x) => x.type === "error" && !seenErrors.has(x.name) && seenErrors.add(x.name));
+export const errorInterface = new Interface([...registryAbi, ...extraErrors]);
 
 export function connectedChain(config) {
   const reader = new JsonRpcProvider(config.rpcUrl, config.chainId, { staticNetwork: true });
@@ -13,6 +17,7 @@ export function connectedChain(config) {
     config, reader,
     registry: new Contract(config.addresses.ProvenanceRegistry, registryAbi, reader),
     oracle: new Contract(config.addresses.CredibilityOracle, oracleAbi, reader),
+    market: new Contract(config.addresses.VerificationMarket, marketAbi, reader),
   };
 }
 

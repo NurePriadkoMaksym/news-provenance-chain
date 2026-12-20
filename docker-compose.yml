@@ -1,5 +1,3 @@
-# One command: docker compose up --build     then open http://localhost:5173
-# The Hardhat accounts below are PUBLIC development keys: never use them on a real network.
 x-app: &app
   build: .
   volumes:
@@ -26,9 +24,10 @@ services:
     environment:
       <<: *env
       ADMIN_PRIVATE_KEY: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
+      VOTING_PERIOD: "120"   # demo: 2-minute verification rounds (contract minimum is 60 s)
     command: >
       sh -c "npx hardhat compile && npx hardhat run scripts/deploy.js --network localhost &&
-             cp deployments/localhost.json /shared/localhost.json &&
+             cp deployments/localhost.json /shared/localhost.json && rm -rf /shared/artifacts && cp -r artifacts /shared/artifacts &&
              python -m oracle.register_model --network localhost && touch /shared/ready"
     restart: "no"
 
@@ -38,13 +37,13 @@ services:
     environment:
       <<: *env
       ORACLE_PRIVATE_KEY: "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"
-    command: sh -c "python -m oracle.service --network localhost --poll 3 --state /shared/oracle-state.json"
+    command: sh -c "mkdir -p deployments && cp /shared/localhost.json deployments/localhost.json && cp -r /shared/artifacts artifacts && python -m oracle.service --network localhost --poll 3 --state /shared/oracle-state.json"
     restart: unless-stopped
 
   api:
     <<: *app
     depends_on: { setup: { condition: service_completed_successfully } }
-    command: sh -c "mkdir -p deployments && cp /shared/localhost.json deployments/localhost.json && uvicorn backend.app:app --host 0.0.0.0 --port 8000"
+    command: sh -c "mkdir -p deployments && cp /shared/localhost.json deployments/localhost.json && cp -r /shared/artifacts artifacts && uvicorn backend.app:app --host 0.0.0.0 --port 8000"
     ports: ["8000:8000"]
 
   web:

@@ -7,9 +7,11 @@ import Decision from "./screens/Decision.jsx";
 import Publish from "./screens/Publish.jsx";
 import Audit from "./screens/Audit.jsx";
 import Model from "./screens/Model.jsx";
+import Review from "./screens/Review.jsx";
 
 const TABS = [
   { id: "decision", label: "Рішення моделі" },
+  { id: "review", label: "Перевірка рецензентом" },
   { id: "audit", label: "Аудит" },
   { id: "publish", label: "Публікація", role: "publisher" },
   { id: "model", label: "Модель", role: "modelAdmin" },
@@ -68,6 +70,7 @@ export default function App() {
       </nav>
       <main>
         {tab === "decision" && <Decision ctx={ctx} initialId={openId} />}
+        {tab === "review" && <Review ctx={ctx} initialId={openId} />}
         {tab === "audit" && <Audit ctx={ctx} onOpen={(id) => { setOpenId(id); setTab("decision"); }} />}
         {tab === "publish" && <Publish ctx={ctx} onRegistered={(id) => { setOpenId(id); setTab("decision"); }} />}
         {tab === "model" && <Model ctx={ctx} />}

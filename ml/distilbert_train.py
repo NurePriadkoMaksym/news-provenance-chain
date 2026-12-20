@@ -54,7 +54,7 @@ def main():
     te = parts["test"]; yte = (te["label"] == "FAKE").astype(int).values
     liar = load_liar().sample(3000, random_state=SEED)  # a 3000-statement sample keeps the GPU run short
     res = {"test": metrics(yte, proba(te["text"], yte)), "liar": metrics(liar["y"].values, proba(liar["statement"], liar["y"]))}
-    (REPORTS / "distilbert_metrics.json").write_text(json.dumps(res, indent=2))
+    (REPORTS / "distilbert_metrics.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))
 
 

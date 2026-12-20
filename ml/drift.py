@@ -48,7 +48,7 @@ def main():
     ax[1].axhline(ALERT, ls="--", color="k"); ax[1].text(0.5, ALERT + .01, "поріг сповіщення 0.25", ha="center", fontsize=8)
     ax[1].set(ylabel="Макс. PSI (оцінка, довжина)", title="Сповіщення про дрейф")
     fig.tight_layout(); fig.savefig(REPORTS / "13_drift_demo.png", dpi=130)
-    (REPORTS / "drift_demo.json").write_text(json.dumps({"test": ok, "shifted": bad}, indent=2))
+    (REPORTS / "drift_demo.json").write_text(json.dumps({"test": ok, "shifted": bad}, indent=2), encoding="utf-8")
     print(json.dumps({"test": ok, "shifted": bad}, indent=2))
 
 

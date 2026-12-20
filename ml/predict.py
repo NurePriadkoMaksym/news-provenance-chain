@@ -10,7 +10,7 @@ _cache = {}
 def load(version=1):
     if version not in _cache:
         path = MODELS / f"model_v{version}.joblib"
-        pinned = (MODELS / f"model_v{version}.sha256").read_text().strip()
+        pinned = (MODELS / f"model_v{version}.sha256").read_text(encoding="utf-8").strip()
         actual = sha256_file(path)
         if actual != pinned:  # a replaced model file must never be served under the registered version
             raise RuntimeError(f"model_v{version}.joblib hash {actual} != registered {pinned}")

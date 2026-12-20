@@ -312,14 +312,11 @@ def main(stage="all"):
         out["error_analysis"] = {"n_errors": int(err.sum()), "fn": int(fn), "fp": int(fp), "error_rate_by_length_bin": {str(k): float(v) for k, v in g["err_rate"].items()},
                                  "worst": [{"title": r.title[:110], "label": r.label, "p_fake": round(float(r.p), 3), "chars": int(r.n)} for r in worst.itertuples()]}
 
-        # 12 baseline vs best: delta on test (answers defence question 3)
-        # (numbers go to the table; the chart is the grouped bar of all metrics)
         fig, ax = plt.subplots(figsize=(9, 4)); w = .2; mk = ["precision", "recall", "f1", "pr_auc"]
         for i, f in enumerate(fams): ax.bar(np.arange(len(mk)) + i * w, [metrics(te["y"].values, probas[f])[k] for k in mk], w, label=LABELS[f].split(" (")[0], color=COLORS[f])
         ax.set(xticks=np.arange(len(mk)) + 1.5 * w, xticklabels=["Precision", "Recall", "F1", "PR-AUC"], ylim=(0.5, 1.02), title="Усі метрики на тестовій вибірці"); ax.legend(fontsize=8, ncol=2)
         save(fig, "12_metrics_by_model.png")
 
-            # 14 cross-domain generalisation on LIAR (short political statements): the model never saw this domain
         out["liar"] = evaluate_liar(fitted, LABELS, COLORS, save, REPORTS)
 
         # ---------- artifact, hash, card ----------
@@ -329,8 +326,8 @@ def main(stage="all"):
         out["artifact"] = {"file": path.name, "sha256": sha256_file(path), "size_bytes": path.stat().st_size, "version": VERSION, "family": prod,
                            "sklearn": sklearn.__version__, "python": platform.python_version()}
         out["train_total_s"] = time.time() - t0
-        (REPORTS / "metrics.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float))
-        (MODELS / f"model_v{VERSION}.sha256").write_text(out["artifact"]["sha256"] + "\n")
+        (REPORTS / "metrics.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float), encoding="utf-8")
+        (MODELS / f"model_v{VERSION}.sha256").write_text(out["artifact"]["sha256"] + "\n", encoding="utf-8")
         print("production:", prod, out["artifact"]["sha256"], f"total {out['train_total_s']:.0f}s")
 
 

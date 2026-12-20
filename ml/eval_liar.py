@@ -64,5 +64,5 @@ if __name__ == "__main__":
     from .common import REPORTS
     from .predict import load
     res = evaluate_lab1_protocol(load()[0])
-    (REPORTS / "liar_lab1_protocol.json").write_text(json.dumps(res, indent=2))
+    (REPORTS / "liar_lab1_protocol.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))

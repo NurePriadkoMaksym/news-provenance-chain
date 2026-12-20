@@ -11,3 +11,5 @@ oracle/logs
 **/__pycache__
 .pytest_cache
 reports/e2e
+.env
+.git

@@ -1,6 +1,12 @@
-import json, subprocess, pandas as pd, pytest
+import json, subprocess
+from pathlib import Path
+
+import pandas as pd, pytest
 from ml.common import DATA_PROCESSED, MODELS, normalize, sha256_file
 from ml.predict import predict
+
+ROOT = Path(__file__).resolve().parents[2]  # project root: node and reports/ are resolved from here, not from the cwd
+METRICS = ROOT / "reports" / "ml" / "metrics.json"
 
 
 def split(n): return pd.read_csv(DATA_PROCESSED / f"{n}.csv.gz")
@@ -14,7 +20,7 @@ def test_no_group_or_text_leakage():
 
 
 def test_model_hash_matches_registered_file():
-    assert sha256_file(MODELS / "model_v1.joblib") == (MODELS / "model_v1.sha256").read_text().strip()
+    assert sha256_file(MODELS / "model_v1.joblib") == (MODELS / "model_v1.sha256").read_text(encoding="utf-8").strip()
 
 
 def test_prediction_is_deterministic_and_in_range():
@@ -30,7 +36,7 @@ def test_explanation_is_exact_for_logreg():
 
 
 def test_metrics_file_has_three_plus_metrics_and_beats_baseline():
-    m = json.load(open("reports/ml/metrics.json"))
+    m = json.loads(METRICS.read_text(encoding="utf-8"))
     base = next(r for r in m["models"] if r["family"] == "baseline")
     best = next(r for r in m["models"] if r["family"] == m["production_family"])
     assert best["f1"] > base["f1"] + 0.02 and all(k in best for k in ("precision", "recall", "f1", "pr_auc"))
@@ -42,12 +48,13 @@ SAMPLES = ["  Hello\r\nworld\t\t x  \n\n\n\nend ", "Caf\u0065\u0301 \u00a0 test"
 @pytest.mark.parametrize("s", SAMPLES)
 def test_normalize_matches_node(s):
     js = "const {normalize}=require('./offchain/hash');process.stdout.write(JSON.stringify(normalize(JSON.parse(process.argv[1]))))"
-    out = subprocess.run(["node", "-e", js, json.dumps(s)], capture_output=True, text=True, cwd=".").stdout
-    assert json.loads(out) == normalize(s)
+    r = subprocess.run(["node", "-e", js, json.dumps(s)], capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
+    assert r.returncode == 0, f"node failed (run `npm install` in the project root first): {r.stderr.strip()[:300]}"
+    assert json.loads(r.stdout) == normalize(s)
 
 
 def test_liar_cross_domain_is_reported():
-    m = json.load(open("reports/ml/metrics.json"))
+    m = json.loads(METRICS.read_text(encoding="utf-8"))
     assert m["liar"]["n"] > 10000 and set(m["liar"]["models"]) == {"baseline", "logreg", "random_forest", "mlp"}
 
 

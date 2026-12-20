@@ -47,3 +47,10 @@ table { width:100%; border-collapse:collapse; font-size:14px; } th, td { text-al
 .txlist { position:fixed; right:16px; bottom:16px; width:340px; max-height:55vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; box-shadow:0 6px 24px rgba(0,0,0,.18); }
 .txlist-head { display:flex; justify-content:space-between; margin-bottom:6px; }
 .tx { padding:8px 0; border-top:1px solid var(--line); } .tx.confirmed { border-left:3px solid var(--good); padding-left:8px; } .tx.failed { border-left:3px solid var(--bad); padding-left:8px; } .tx.pending, .tx.wallet { border-left:3px solid var(--warn); padding-left:8px; }
+
+/* review screen */
+.vote { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; } .vote button { padding:12px; font-weight:600; }
+.vote .fake { background:var(--bad); } .vote .real { background:var(--good); }
+.sides { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+.side { padding:10px 12px; border:1px solid var(--line); border-radius:8px; } .side.fake { border-color:var(--bad); } .side.real { border-color:var(--good); }
+.devbox { margin-top:12px; padding:10px 12px; border:1px dashed var(--warn); border-radius:8px; }

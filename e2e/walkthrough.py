@@ -1,11 +1,3 @@
-"""End-to-end walkthrough of the web interface in headless Chrome (lab 3, step 8).
-
-Needs the running stack: hardhat node + deployed contracts + registered model + oracle + backend + frontend (see README).
-The wallet is a MOCK EIP-1193 provider that forwards every request to the local Hardhat node, whose development accounts
-are unlocked. This tests the interface logic against the real chain. For the report, repeat the scenario by hand with MetaMask.
-
-    python e2e/walkthrough.py            # screenshots and tx hashes go to reports/e2e/
-"""
 import json
 import re
 import sys
@@ -18,8 +10,8 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "reports" / "e2e"
 URL, RPC = "http://127.0.0.1:5173", "http://127.0.0.1:8545"
-PUBLISHER = "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"   # Hardhat account #2
-OUTSIDER = "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"    # Hardhat account #5: no roles at all
+PUBLISHER = "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+OUTSIDER = "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
 test = pd.read_csv(ROOT / "ml" / "data" / "processed" / "test.csv.gz")
 REAL = test[test.label == "REAL"].text.iloc[0]
 FAKE = test[test.label == "FAKE"].text.iloc[0]
@@ -70,7 +62,6 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
 
-        # ---------------- main scenario: publisher ----------------
         ctx, page = open_as(browser, PUBLISHER)
         shot(page, "01_connected_reader_view", "wallet connected; no publisher role yet")
         page.get_by_role("button", name="Публікація").click()
@@ -114,7 +105,6 @@ def main():
         page.get_by_role("button", name="Цілісність").first.click()
         expect(page.locator(".integrity.ok")).to_be_visible(timeout=20000)
 
-        # ---------------- negative 1: input the model cannot score ----------------
         page.get_by_role("button", name="Публікація").click()
         page.get_by_placeholder("Вставте повний текст новини…").fill("Привіт, світе! Це коротке повідомлення не англійською.")
         before = len(tx_hashes(page))
@@ -123,7 +113,6 @@ def main():
         assert len(tx_hashes(page)) == before, "a rejected text must not produce a transaction"
         shot(page, "08_negative_bad_input", page.locator(".err").inner_text().replace("\n", " | "))
 
-        # ---------------- negative 3: tampered off-chain file ----------------
         art = json.loads(__import__("urllib.request").request.urlopen("http://127.0.0.1:8000/api/articles/%d" % article_id).read())
         (ROOT / "offchain-data" / art["contentCID"]).write_bytes(b"tampered text")
         page.get_by_role("button", name="Рішення моделі").click()
@@ -133,7 +122,6 @@ def main():
         shot(page, "09_negative_tampered_file", "integrity check exposes the replaced file")
         ctx.close()
 
-        # ---------------- negative 2: wallet without roles ----------------
         ctx, page = open_as(browser, OUTSIDER)
         expect(page.get_by_text("читач (без ролей)")).to_be_visible()
         page.get_by_role("button", name="Модель").click()
@@ -146,7 +134,7 @@ def main():
         expect(page.get_by_role("heading", name="Реєстрація видавця")).to_be_visible()
         ctx.close()
         browser.close()
-    (OUT / "walkthrough.json").write_text(json.dumps(log, indent=2, ensure_ascii=False))
+    (OUT / "walkthrough.json").write_text(json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8")
     print("OK")
 
 

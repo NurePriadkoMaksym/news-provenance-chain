@@ -1,4 +1,3 @@
-"""Backend API tests against a real local chain (fixtures from testkit.py). Run: python -m pytest tests_backend -q"""
 import pytest
 from fastapi.testclient import TestClient
 from web3 import Web3
@@ -13,7 +12,7 @@ from testkit import FAKE_TEXT, REAL_TEXT, register_article
 def client(system, monkeypatch):
     api.app.dependency_overrides[api.get_chain] = lambda: system.chain
     monkeypatch.setattr(api, "ORACLE_STATE", system.tmp / "state.json")
-    yield TestClient(api.app)  # the store follows OFFCHAIN_DIR, set by the `system` fixture
+    yield TestClient(api.app)
     api.app.dependency_overrides.clear()
 
 

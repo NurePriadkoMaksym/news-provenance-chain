@@ -72,12 +72,12 @@ class State:
 
     def __init__(self, path: Path):
         self.path = path
-        self.data = json.loads(path.read_text()) if path.exists() else {"lastBlock": None, "articles": {}}
+        self.data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"lastBlock": None, "articles": {}}
 
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.data, indent=2, sort_keys=True))
+        tmp.write_text(json.dumps(self.data, indent=2, sort_keys=True), encoding="utf-8")
         os.replace(tmp, self.path)
 
     def article(self, article_id):

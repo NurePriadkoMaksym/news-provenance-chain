@@ -12,14 +12,14 @@ def load_abi(name: str) -> list:
     path = ROOT / "artifacts" / "contracts" / f"{name}.sol" / f"{name}.json"
     if not path.exists():
         raise FileNotFoundError(f"{path} not found: run `SOLC_LOCAL=1 npx hardhat compile` first")
-    return json.loads(path.read_text())["abi"]
+    return json.loads(path.read_text(encoding="utf-8"))["abi"]
 
 
 def load_deployment(network: str) -> dict:
     path = ROOT / "deployments" / f"{network}.json"
     if not path.exists():
         raise FileNotFoundError(f"{path} not found: run scripts/deploy.js for network {network}")
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 class Chain:

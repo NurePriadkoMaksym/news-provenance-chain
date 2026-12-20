@@ -163,7 +163,7 @@ def read_article(chain: Chain, article_id: int) -> ArticleOut:
 def oracle_state() -> dict:
     if not ORACLE_STATE.exists():
         return {"available": False}
-    d = json.loads(ORACLE_STATE.read_text())
+    d = json.loads(ORACLE_STATE.read_text(encoding="utf-8"))
     counts = Counter(a["status"] for a in d["articles"].values())
     failed = {k: v.get("error") for k, v in d["articles"].items() if v["status"] == "failed"}
     return {"available": True, "lastBlock": d["lastBlock"], "counts": dict(counts), "failed": failed}
@@ -324,7 +324,7 @@ def model_metrics():
     path = REPORTS / "metrics.json"
     if not path.exists():
         raise HTTPException(404, "reports/ml/metrics.json not found: train the models first")
-    m = json.loads(path.read_text())
+    m = json.loads(path.read_text(encoding="utf-8"))
     return {"production": m["production_family"], "artifact": m["artifact"], "sizes": m["sizes"],
             "models": [{k: r[k] for k in ("family", "model", "precision", "recall", "f1", "roc_auc", "pr_auc", "cv_f1_mean", "cv_f1_std", "params")} for r in m["models"]],
             "liar": m.get("liar")}

@@ -1,7 +1,9 @@
 """Shared test kit: Hardhat node, fresh deployment per test, helpers to register articles. Used by tests_oracle and tests_backend."""
 import os
+import shutil
 import socket
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -23,6 +25,8 @@ KEYS = {  # public Hardhat development accounts #0, #1, #2
     "publisher": "0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a"}
 RPC = "http://127.0.0.1:8545"
 ENV = {**os.environ, "SOLC_LOCAL": "1"}
+# On Windows npx is npx.cmd: CreateProcess cannot start it by the bare name "npx" (WinError 2), so resolve the full path.
+NPX = shutil.which("npx") or "npx"
 
 
 def _port_open():
@@ -35,7 +39,8 @@ def _port_open():
 def node():
     proc = None
     if not _port_open():
-        proc = subprocess.Popen(["npx", "hardhat", "node"], cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([NPX, "hardhat", "compile"], cwd=ROOT, env=ENV, check=True, capture_output=True)  # the first compile can exceed the node start-up wait
+        proc = subprocess.Popen([NPX, "hardhat", "node"], cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(60):
             if _port_open():
                 break
@@ -44,13 +49,16 @@ def node():
             pytest.fail("hardhat node did not start")
     yield
     if proc:
-        proc.terminate()
+        if sys.platform == "win32":  # npx.cmd starts node as a child: kill the whole tree or the node keeps port 8545
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        else:
+            proc.terminate()
 
 
 @pytest.fixture
 def system(node, tmp_path, monkeypatch):
     monkeypatch.setenv("OFFCHAIN_DIR", str(tmp_path / "store"))
-    subprocess.run(["npx", "hardhat", "run", "scripts/deploy.js", "--network", "localhost"], cwd=ROOT, env=ENV, check=True, capture_output=True)
+    subprocess.run([NPX, "hardhat", "run", "scripts/deploy.js", "--network", "localhost"], cwd=ROOT, env=ENV, check=True, capture_output=True)
     chain = Chain(RPC, "localhost")
     monkeypatch.setenv("ADMIN_PRIVATE_KEY", KEYS["admin"])
     assert register_model(["--network", "localhost"]) == 0

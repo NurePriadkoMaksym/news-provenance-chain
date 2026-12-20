@@ -1,27 +1,27 @@
 {
  "registration": {
-  "tx": "0xdc5b6ad969d9d60b81f1334033b6dc0d63a9c29f013b54f4c5b18c518b0c1975",
+  "tx": "0xfcd9604faffdfe4c7e9ab028a522d59ff27ce717a7f16ca8ba05be564688975e",
   "gas": 101005
  },
  "versions": [
   {
    "versionId": 1,
-   "modelHash": "4a7f3a6d3c805949c900c68fa465089c5502485db8ae12a4a11eff59042f88dd",
+   "modelHash": "4f4fafc90181ca9f505c27696be17cb20b1c21b82e630fd5f625fd371fa8f0ee",
    "active": true,
-   "registeredAt": 1797671066,
+   "registeredAt": 1797772839,
    "localFile": "model_v1.joblib",
    "hashMatches": true
   },
   {
    "versionId": 2,
-   "modelHash": "9906d3f30fa26337380904685e5697ba0df2503445a8574ac1606fb82d4ab629",
+   "modelHash": "dd40cfcf140c338c0852734ae3707411aa6860acf984d8ff30852c2e502dad57",
    "active": true,
-   "registeredAt": 1798981013,
+   "registeredAt": 1797772895,
    "localFile": "model_v2.joblib",
    "hashMatches": true
   }
  ],
- "scored_articles_checked": 197,
+ "scored_articles_checked": 3,
  "scored_articles_versionIds": [
   1
  ],
@@ -31,26 +31,26 @@
     "precision": 0.9474885844748858,
     "recall": 0.9606481481481481,
     "f1": 0.9540229885057471,
-    "roc_auc": 0.991112316220776,
-    "pr_auc": 0.9909565659195674,
+    "roc_auc": 0.9911575078332129,
+    "pr_auc": 0.9910484214252433,
     "accuracy": 0.9552071668533034
    },
-   "attack_k20_recall": 0.47685185185185186,
+   "attack_k20_recall": 0.4837962962962963,
    "attack_k40_recall": 0.13194444444444445
   },
   "v2": {
    "clean": {
-    "precision": 0.9282511210762332,
-    "recall": 0.9583333333333334,
-    "f1": 0.9430523917995444,
-    "roc_auc": 0.9881196272194104,
-    "pr_auc": 0.9872375503832367,
-    "accuracy": 0.9440089585666294
+    "precision": 0.9284116331096197,
+    "recall": 0.9606481481481481,
+    "f1": 0.944254835039818,
+    "roc_auc": 0.9881748614123885,
+    "pr_auc": 0.987344901091122,
+    "accuracy": 0.9451287793952967
    },
-   "attack_k20_recall": 0.5972222222222222,
-   "attack_k40_recall": 0.40046296296296297
+   "attack_k20_recall": 0.6018518518518519,
+   "attack_k40_recall": 0.4027777777777778
   },
-  "disagreement_share": 0.020156774916013438,
-  "score_points_abs_diff_mean": 2.427771556550952
+  "disagreement_share": 0.02127659574468085,
+  "score_points_abs_diff_mean": 2.3885778275475924
  }
 }

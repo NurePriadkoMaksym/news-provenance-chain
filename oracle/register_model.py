@@ -21,7 +21,7 @@ from .storage import LocalStore
 
 
 def model_card() -> dict:
-    m = json.loads((REPORTS / "metrics.json").read_text())
+    m = json.loads((REPORTS / "metrics.json").read_text(encoding="utf-8"))
     prod = next(r for r in m["models"] if r["family"] == m["production_family"])
     return {"name": f"fake-news-{m['production_family']}-tfidf", "artifact": m["artifact"], "params": prod["params"], "dataset": "see ml/MODEL_CARD.md",
             "test": {k: round(prod[k], 4) for k in ("precision", "recall", "f1", "roc_auc", "pr_auc")}, "liarRocAuc": round(m["liar"]["models"][m["production_family"]]["roc_auc"], 3),

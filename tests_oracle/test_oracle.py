@@ -1,8 +1,3 @@
-"""Integration tests of the Python oracle against a real local Hardhat chain.
-
-    SOLC_LOCAL=1 npx hardhat compile && python -m pytest tests_oracle -q
-The fixtures (testkit.py) start `npx hardhat node`, deploy the three contracts and register the model hash for each test.
-"""
 import json
 import subprocess
 
@@ -48,7 +43,7 @@ def test_second_run_and_lost_state_do_not_submit_twice(system):
     s.svc.run(once=True)
     assert len(score_events(s)) == 1
     s.svc.run(once=True)
-    s.tmp.joinpath("state.json").unlink()  # the checkpoint is lost: the chain itself (hasScore) must prevent a duplicate
+    s.tmp.joinpath("state.json").unlink()
     fresh = OracleService(s.chain, s.acc["oracle"], s.store, State(s.tmp / "state.json"), make_logger(s.tmp / "o2.jsonl"), sleep=lambda _: None)
     fresh.run(once=True)
     assert len(score_events(s)) == 1
@@ -68,7 +63,7 @@ def test_altered_store_content_is_rejected_and_nothing_is_submitted(system):
 
 def test_substituted_text_with_valid_cid_is_rejected(system):
     s = system
-    a = register_article(s, REAL_TEXT, stored_text=FAKE_TEXT)  # CID is genuine, but the text is not the one that was hashed
+    a = register_article(s, REAL_TEXT, stored_text=FAKE_TEXT)
     s.svc.run(once=True)
     rec = s.svc.state.data["articles"][str(a)]
     assert rec["status"] == "failed" and "hash mismatch" in rec["error"] and not score_events(s)
@@ -149,6 +144,6 @@ def test_log_is_json_lines_with_latency_and_gas(system):
     s = system
     register_article(s, REAL_TEXT)
     s.svc.run(once=True)
-    lines = [json.loads(l) for l in (s.tmp / "oracle.jsonl").read_text().splitlines()]
+    lines = [json.loads(l) for l in (s.tmp / "oracle.jsonl").read_text(encoding="utf-8").splitlines()]
     scored = next(l for l in lines if l["event"] == "article_scored")
     assert {"ts", "level", "articleId", "latencyMs", "gasUsed", "tx", "explanationCID", "versionId"} <= set(scored)
