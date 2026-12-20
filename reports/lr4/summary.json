@@ -6,7 +6,10 @@
    "p95_ms": 6.421400000000176,
    "mean_ms": 5.158436666666633,
    "sd_ms": 0.8249066891779588,
-   "max_ms": 7.948199999999815
+   "max_ms": 7.948199999999815,
+   "gas_median": 132535.0,
+   "blocks_waited_median": 0.0,
+   "failed": 0
   },
   "submitScore": {
    "n": 30,
@@ -14,7 +17,10 @@
    "p95_ms": 7.487599999999929,
    "mean_ms": 5.598063333333372,
    "sd_ms": 0.7712924390529021,
-   "max_ms": 7.983299999999872
+   "max_ms": 7.983299999999872,
+   "gas_median": 150124.0,
+   "blocks_waited_median": 0.0,
+   "failed": 0
   },
   "openRound": {
    "n": 30,
@@ -22,7 +28,10 @@
    "p95_ms": 6.0452000000000226,
    "mean_ms": 5.095666666666633,
    "sd_ms": 0.5699475132116338,
-   "max_ms": 6.075200000000223
+   "max_ms": 6.075200000000223,
+   "gas_median": 91257.0,
+   "blocks_waited_median": 0.0,
+   "failed": 0
   },
   "stake": {
    "n": 30,
@@ -30,7 +39,10 @@
    "p95_ms": 6.380700000000161,
    "mean_ms": 5.189783333333328,
    "sd_ms": 0.637905283793748,
-   "max_ms": 6.616100000000188
+   "max_ms": 6.616100000000188,
+   "gas_median": 106237.0,
+   "blocks_waited_median": 0.0,
+   "failed": 0
   },
   "verifyProvenance(view)": {
    "n": 30,
@@ -38,7 +50,10 @@
    "p95_ms": 3.197700000000168,
    "mean_ms": 2.561776666666674,
    "sd_ms": 0.3676991336474142,
-   "max_ms": 3.420900000000074
+   "max_ms": 3.420900000000074,
+   "gas_median": 0.0,
+   "blocks_waited_median": 0.0,
+   "failed": 0
   }
  },
  "latency_local-12s": {
@@ -48,7 +63,10 @@
    "p95_ms": 11634.335699999996,
    "mean_ms": 6178.725110000012,
    "sd_ms": 3875.4119849685753,
-   "max_ms": 11692.7782
+   "max_ms": 11692.7782,
+   "gas_median": 132535.0,
+   "blocks_waited_median": 1.0,
+   "failed": 0
   },
   "submitScore": {
    "n": 20,
@@ -56,7 +74,10 @@
    "p95_ms": 11164.384100000025,
    "mean_ms": 5932.659145000002,
    "sd_ms": 3862.185560219912,
-   "max_ms": 11232.173100000015
+   "max_ms": 11232.173100000015,
+   "gas_median": 150124.0,
+   "blocks_waited_median": 1.0,
+   "failed": 0
   },
   "openRound": {
    "n": 20,
@@ -64,7 +85,10 @@
    "p95_ms": 11398.734100000001,
    "mean_ms": 6498.227990000004,
    "sd_ms": 3621.349627830504,
-   "max_ms": 11420.77270000003
+   "max_ms": 11420.77270000003,
+   "gas_median": 91257.0,
+   "blocks_waited_median": 1.0,
+   "failed": 0
   },
   "stake": {
    "n": 20,
@@ -72,7 +96,10 @@
    "p95_ms": 10462.578299999994,
    "mean_ms": 6292.193980000002,
    "sd_ms": 3164.566456658664,
-   "max_ms": 11677.243599999987
+   "max_ms": 11677.243599999987,
+   "gas_median": 106237.0,
+   "blocks_waited_median": 1.0,
+   "failed": 0
   },
   "verifyProvenance(view)": {
    "n": 20,
@@ -80,7 +107,91 @@
    "p95_ms": 5.744699999981094,
    "mean_ms": 4.857929999991029,
    "sd_ms": 0.7607630332227013,
-   "max_ms": 6.592899999930523
+   "max_ms": 6.592899999930523,
+   "gas_median": 0.0,
+   "blocks_waited_median": 0.0,
+   "failed": 0
+  }
+ },
+ "latency_sepolia": {
+  "registerArticle": {
+   "n": 20,
+   "median_ms": 8243.412299999953,
+   "p95_ms": 21623.52669999993,
+   "mean_ms": 10514.378795,
+   "sd_ms": 7373.237504764589,
+   "max_ms": 26338.876300000004,
+   "gas_median": 492815.0,
+   "blocks_waited_median": 1.0,
+   "failed": 0
+  },
+  "submitScore": {
+   "n": 20,
+   "median_ms": 8161.616349999938,
+   "p95_ms": 19069.64579999994,
+   "mean_ms": 9424.21856499999,
+   "sd_ms": 5404.64142611478,
+   "max_ms": 23297.808500000043,
+   "gas_median": 503704.0,
+   "blocks_waited_median": 1.0,
+   "failed": 0
+  },
+  "openRound": {
+   "n": 20,
+   "median_ms": 9781.634150000027,
+   "p95_ms": 24276.975600000005,
+   "mean_ms": 11004.32377000001,
+   "sd_ms": 6317.222054093335,
+   "max_ms": 24657.980900000082,
+   "gas_median": 269397.0,
+   "blocks_waited_median": 1.0,
+   "failed": 0
+  },
+  "stake": {
+   "n": 20,
+   "median_ms": 7574.8838999999425,
+   "p95_ms": 16780.267200000002,
+   "mean_ms": 8385.10758499999,
+   "sd_ms": 4670.923272098102,
+   "max_ms": 21113.971299999976,
+   "gas_median": 377497.0,
+   "blocks_waited_median": 1.0,
+   "failed": 0
+  },
+  "verifyProvenance(view)": {
+   "n": 20,
+   "median_ms": 307.37314999999944,
+   "p95_ms": 329.9327999999514,
+   "mean_ms": 239.28456499999885,
+   "sd_ms": 89.32486717550584,
+   "max_ms": 341.24970000004396,
+   "gas_median": 0.0,
+   "blocks_waited_median": 0.0,
+   "failed": 0
+  }
+ },
+ "fork_gas": {
+  "contract": "ProvenanceRegistry (deploy)",
+  "networks": {
+   "ethereum-mainnet": {
+    "deploy_gas_estimate": 1349749,
+    "forkId": "0x07c9462e",
+    "forkActivationTime": 1767747671
+   },
+   "sepolia": {
+    "deploy_gas_estimate": 9380001,
+    "forkId": "0x6c1d9423",
+    "forkActivationTime": 1791294816
+   },
+   "arbitrum-one": {
+    "deploy_gas_estimate": 1375464
+   },
+   "base-mainnet": {
+    "deploy_gas_estimate": 1349749
+   },
+   "optimism-mainnet": {
+    "deploy_gas_estimate": 1349749
+   }
   }
  },
  "public": {

@@ -22,10 +22,15 @@ out = {}
 for lab in ("local-automine", "local-12s", "sepolia"):
     d = j(f"latency_{lab}.json")
     if d:
-        by = defaultdict(list)
+        by, gas, blocks, failed = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(int)
         for r in d["rows"]:
-            by[r["op"]].append(r["ms"])
-        out[f"latency_{lab}"] = {op: {"n": len(v), "median_ms": st.median(v), "p95_ms": q(v, .95), "mean_ms": st.mean(v), "sd_ms": st.stdev(v), "max_ms": max(v)} for op, v in by.items()}
+            by[r["op"]].append(r["ms"]); gas[r["op"]].append(r.get("gas", 0)); blocks[r["op"]].append(r.get("blocksWaited", 0))
+            failed[r["op"]] += int(r.get("status", 1) != 1)
+        out[f"latency_{lab}"] = {op: {"n": len(v), "median_ms": st.median(v), "p95_ms": q(v, .95), "mean_ms": st.mean(v), "sd_ms": st.stdev(v), "max_ms": max(v),
+                                      "gas_median": st.median(gas[op]), "blocks_waited_median": st.median(blocks[op]), "failed": failed[op]} for op, v in by.items()}
+fg = j("fork_gas.json")
+if fg:
+    out["fork_gas"] = fg
 pub = j("public_networks.json")
 if pub:
     out["public"] = {k: {kk: v.get(kk) for kk in ("interval_mean_s", "interval_max_s", "missed_slot_share", "sim_latency_s", "base_fee_gwei_median", "priority_fee_gwei_median")}

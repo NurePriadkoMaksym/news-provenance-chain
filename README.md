@@ -141,6 +141,8 @@ bash bench/run_all.sh          # ~1,5 год; усе на локальних в�
 Додаткові змінні Hardhat: `HH_ACCOUNTS` (кількість акаунтів вузла), `HH_INTERVAL` (час блоку, мс; 12000 імітує слот Ethereum PoS); мережа `local12` — вузол на :8546.
 
 ## Замір у Sepolia (потрібні ключі з тестовим ETH)
+Виконано 20.12.2026: контракти розгорнуто в Sepolia (`deployments/sepolia.json`), 80 транзакцій, результат — `reports/lr4/raw/latency_sepolia.json`. Адреси: ProvenanceRegistry `0xD15c4194c2460eA117880B5C006C38ec374D8d46`, CredibilityOracle `0xb2c12318E14cb2Cb0c5EceA32646ffD37926c31E`, VerificationMarket `0xF55C95C1489624EAC47f52a59293277E1b711790`. Порівняння газу з mainnet після хардфорку в Sepolia: `python bench/fork_gas.py`.
+
 ```bash
 cp .env.example .env      # SEPOLIA_RPC_URL, PRIVATE_KEY (+ ORACLE/PUBLISHER/VERIFIER ключі)
 npm run deploy:sepolia

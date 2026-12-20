@@ -45,14 +45,14 @@ def mean_sd(rows, key):
 # 1. confirmation latency distribution
 def fig_latency():
     groups, labels = [], []
-    for lab, name in (("локальна мережа\n(automine)", "latency_local-automine.json"), ("локальна мережа\n(блок 12 с)", "latency_local-12s.json"), ("Sepolia\n(реальні tx)", "latency_sepolia.json")):
+    for lab, name in (("Hardhat\n(automine)", "latency_local-automine.json"), ("Hardhat\n(блок 12 с)", "latency_local-12s.json"), ("Sepolia\n(реальні tx)", "latency_sepolia.json")):
         d = j(name)
         if d:
             groups.append([max(1e-3, r["ms"] / 1000) for r in d["rows"] if r["op"] != "verifyProvenance(view)"])
             labels.append(lab + f"\nn={len(groups[-1])}")
     pub = j("public_networks.json")
     if pub:
-        for lab, key in (("Sepolia*", "sepolia"), ("Arbitrum Sepolia*", "arbitrum-sepolia"), ("Base Sepolia*", "base-sepolia")):
+        for lab, key in (("Sepolia\n(модель)*", "sepolia"), ("Arbitrum\nSepolia*", "arbitrum-sepolia"), ("Base\nSepolia*", "base-sepolia")):
             n = pub["networks"].get(key, {})
             if "sim_latency_sample" in n:
                 groups.append([max(1e-3, x) for x in n["sim_latency_sample"]])
@@ -70,7 +70,7 @@ def fig_latency():
     ax.set_ylim(1e-3, 60)
     ax.set_ylabel("Затримка підтвердження, с (лог.)")
     ax.set_title("Затримка від надсилання транзакції до квитанції (1 підтвердження)")
-    ax.text(0.99, -0.32, "* модель за реальними інтервалами блоків із публічного RPC (транзакції не надсилались: немає ключів)", transform=ax.transAxes, ha="right", fontsize=7, color="#666666")
+    ax.text(0.99, -0.32, "* модель за реальними інтервалами блоків із публічного RPC (транзакції не надсилались; для Sepolia поруч — реальні транзакції)", transform=ax.transAxes, ha="right", fontsize=7, color="#666666")
     save(fig, "01_latency_distribution.png")
 
 

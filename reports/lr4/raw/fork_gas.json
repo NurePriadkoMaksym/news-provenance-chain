@@ -1,0 +1,24 @@
+{
+  "contract": "ProvenanceRegistry (deploy)",
+  "networks": {
+    "ethereum-mainnet": {
+      "deploy_gas_estimate": 1349749,
+      "forkId": "0x07c9462e",
+      "forkActivationTime": 1767747671
+    },
+    "sepolia": {
+      "deploy_gas_estimate": 9380001,
+      "forkId": "0x6c1d9423",
+      "forkActivationTime": 1791294816
+    },
+    "arbitrum-one": {
+      "deploy_gas_estimate": 1375464
+    },
+    "base-mainnet": {
+      "deploy_gas_estimate": 1349749
+    },
+    "optimism-mainnet": {
+      "deploy_gas_estimate": 1349749
+    }
+  }
+}

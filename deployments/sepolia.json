@@ -1,0 +1,45 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployedAt": "2026-12-20T13:26:26.935Z",
+  "startBlock": 12376478,
+  "parameters": {
+    "minStake": "100000000000000",
+    "votingPeriod": 600,
+    "oracle": "0x6c29cd80795EF5AABBbef2D468cd7d5DAE3F14c3",
+    "modelAdmin": "0xF07875b812719Ed55d2c64d6EDa48E2e541895b7"
+  },
+  "gas": {
+    "ProvenanceRegistry": 9305213,
+    "CredibilityOracle": 12118456,
+    "VerificationMarket": 16753194,
+    "grantRole": 400713
+  },
+  "contracts": {
+    "ProvenanceRegistry": {
+      "address": "0xD15c4194c2460eA117880B5C006C38ec374D8d46",
+      "args": [
+        "0xF07875b812719Ed55d2c64d6EDa48E2e541895b7"
+      ]
+    },
+    "CredibilityOracle": {
+      "address": "0xb2c12318E14cb2Cb0c5EceA32646ffD37926c31E",
+      "args": [
+        "0xF07875b812719Ed55d2c64d6EDa48E2e541895b7",
+        "0xD15c4194c2460eA117880B5C006C38ec374D8d46",
+        "0x6c29cd80795EF5AABBbef2D468cd7d5DAE3F14c3",
+        "0xF07875b812719Ed55d2c64d6EDa48E2e541895b7"
+      ]
+    },
+    "VerificationMarket": {
+      "address": "0xF55C95C1489624EAC47f52a59293277E1b711790",
+      "args": [
+        "0xF07875b812719Ed55d2c64d6EDa48E2e541895b7",
+        "0xD15c4194c2460eA117880B5C006C38ec374D8d46",
+        "0xb2c12318E14cb2Cb0c5EceA32646ffD37926c31E",
+        "100000000000000",
+        "600"
+      ]
+    }
+  }
+}
