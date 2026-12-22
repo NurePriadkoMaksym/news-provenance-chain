@@ -21,3 +21,4 @@ frontend/dist
 ml/models/*_shap_background.npy
 ~$*
 *.log
+reports
