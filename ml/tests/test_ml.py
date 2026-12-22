@@ -29,10 +29,31 @@ def test_prediction_is_deterministic_and_in_range():
     assert a == b and 0 <= a["fakeProbability"] <= 100
 
 
-def test_explanation_is_exact_for_logreg():
-    r = predict(split("test").text.iloc[3])
-    assert r["unit"] == "log-odds" and len(r["features"]) == 8
+def test_explanation_is_exact_shap_for_logreg():
+    import math
+    from ml.predict import shap_values
+    t = split("test").text.iloc[3]
+    r = predict(t)
+    assert r["unit"] == "SHAP, log-odds" and r["method"].startswith("SHAP") and len(r["features"]) == 8
     assert all(f["direction"] == ("fake" if f["contribution"] > 0 else "real") for f in r["features"])
+    phi, base, _ = shap_values(t)
+    p = r["probability"]
+    assert abs(base + phi.sum() - math.log(p / (1 - p))) < 1e-8  # additivity (local accuracy)
+
+
+def test_shap_values_match_the_shap_library():
+    shap = pytest.importorskip("shap")
+    import numpy as np
+    from ml.predict import background_mean, load, shap_values
+    from ml.common import model_input
+    model, _ = load()
+    clf, vec = model.named_steps["clf"], model.named_steps["tfidf"]
+    t = split("test").text.iloc[3]
+    mu = background_mean()
+    expl = shap.LinearExplainer(clf, shap.maskers.Independent(mu.reshape(1, -1)))  # interventional, background mean = mu
+    ref = expl.shap_values(vec.transform([model_input(t)]).toarray())[0]
+    phi, base, _ = shap_values(t)
+    assert np.allclose(phi, ref, atol=1e-9) and abs(float(np.ravel(expl.expected_value)[0]) - base) < 1e-9
 
 
 def test_metrics_file_has_three_plus_metrics_and_beats_baseline():

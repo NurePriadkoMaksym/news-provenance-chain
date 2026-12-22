@@ -80,7 +80,7 @@ export default function Publish({ ctx, onRegistered }) {
       <section className="card">
         <h2>Попередній перегляд</h2>
         {!preview && <p className="muted">Це швидка перевірка без запису в ланцюг. Офіційну оцінку з версією моделі й хешем даних записує оракул після реєстрації.</p>}
-        {preview && <><Gauge value={preview.fakeProbability} /><h3>Головні чинники</h3><Features features={preview.features} />{preview.truncated && <p className="muted small">Модель прочитала лише перші 20 000 символів.</p>}</>}
+        {preview && <><Gauge value={preview.fakeProbability} /><h3>Головні чинники</h3><Features features={preview.features} explanation={preview} />{preview.truncated && <p className="muted small">Модель прочитала лише перші 20 000 символів.</p>}</>}
       </section>
     </div>
   );

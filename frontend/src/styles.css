@@ -54,3 +54,5 @@ table { width:100%; border-collapse:collapse; font-size:14px; } th, td { text-al
 .sides { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
 .side { padding:10px 12px; border:1px solid var(--line); border-radius:8px; } .side.fake { border-color:var(--bad); } .side.real { border-color:var(--good); }
 .devbox { margin-top:12px; padding:10px 12px; border:1px dashed var(--warn); border-radius:8px; }
+
+.banner.warn { background:color-mix(in srgb, #e0a100 18%, transparent); border:1px solid color-mix(in srgb, #e0a100 55%, transparent); }

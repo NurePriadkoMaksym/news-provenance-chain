@@ -134,6 +134,7 @@ class OracleService:
         explanation = {"articleId": article_id, "versionId": self.version_id, "modelSha256": self.model_sha, "inputHash": "0x" + input_hash.hex(),
                        "fakeProbability": pred["fakeProbability"], "probability": round(pred["probability"], 6), "unit": pred["unit"],
                        "features": pred["features"], "inputChars": pred["inputChars"], "truncated": pred["truncated"]}
+        explanation.update({k: pred[k] for k in ("method", "baseValue") if k in pred})  # SHAP method and E[f(x)] in log-odds
         # no timestamps: the same input always yields the same CID, so a re-submit after a crash is harmless
         explanation_cid = self.store.put(json.dumps(explanation, indent=2, sort_keys=True, ensure_ascii=False))
         fn = c.oracle.functions.submitScore(article_id, pred["fakeProbability"], self.version_id, bytes(input_hash), explanation_cid)

@@ -26,8 +26,16 @@ export default function App() {
   const [openId, setOpenId] = useState(null);
   const [txs, setTxs] = useState([]);
   const [connectError, setConnectError] = useState("");
+  const [drift, setDrift] = useState(null);
 
   useEffect(() => { api.config().then(setConfig).catch((e) => setFatal(e.message)); }, []);
+  // Drift alert (extra task): the backend compares the latest on-chain scores with the reference distribution (PSI).
+  useEffect(() => {
+    const check = () => api.drift().then(setDrift).catch(() => {});
+    check();
+    const t = setInterval(check, 30000);
+    return () => clearInterval(t);
+  }, []);
   const chain = useMemo(() => (config ? connectedChain(config) : null), [config]);
   const track = useCallback((u) => setTxs((list) => (list.some((t) => t.id === u.id) ? list.map((t) => (t.id === u.id ? { ...t, ...u } : t)) : [u, ...list])), []);
   const refreshRoles = useCallback(async () => { if (chain && wallet) setRoles(await readRoles(chain, wallet.address)); }, [chain, wallet]);
@@ -61,6 +69,13 @@ export default function App() {
         </div>
       </header>
       {connectError && <div className="banner err">{connectError}</div>}
+      {drift?.alert && (
+        <div className="banner warn" role="alert">
+          <strong>Сповіщення: виявлено дрейф даних.</strong> Розподіл останніх {drift.n} оцінок у ланцюгу відрізняється від еталонного
+          (PSI = {drift.psi.toFixed(2)} &gt; {drift.threshold}; середня оцінка {Math.round(drift.meanCurrent * 100)}% проти {Math.round(drift.meanReference * 100)}%).
+          Рішення моделі можуть бути ненадійними; деталі на вкладці «Модель».
+        </div>
+      )}
       <nav>
         {TABS.map((t) => (
           <button key={t.id} className={`tab ${tab === t.id ? "on" : ""}`} onClick={() => setTab(t.id)}>

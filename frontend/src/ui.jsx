@@ -37,21 +37,32 @@ export function Gauge({ value }) {
   );
 }
 
-export function Features({ features }) {
+export function Features({ features, explanation }) {
   if (!features?.length) return <p className="muted">Пояснення відсутнє.</p>;
   const max = Math.max(...features.map((f) => Math.abs(f.contribution)));
+  const isShap = explanation?.unit?.startsWith("SHAP");
   return (
     <div className="features">
       {features.map((f) => (
         <div key={f.token} className="feature">
-          <span className="feature-token">{f.token}</span>
+          <span className="feature-token" title={f.inText === false ? "слова немає в тексті: на оцінку вплинула його відсутність" : ""}>
+            {f.token}{f.inText === false && <span className="muted small"> (відсутнє)</span>}
+          </span>
           <div className="feature-track">
             <div className={`feature-bar ${f.direction}`} style={{ width: `${(Math.abs(f.contribution) / max) * 100}%` }} />
           </div>
           <span className="feature-val">{f.contribution > 0 ? "+" : ""}{f.contribution.toFixed(2)}</span>
         </div>
       ))}
-      <p className="muted small">Червоні слова підвищують оцінку «фейк», сині знижують. Внесок у log-odds логістичної регресії; це опис поведінки моделі, а не перевірка фактів.</p>
+      {isShap ? (
+        <p className="muted small">
+          Значення SHAP у log-odds (точний метод для лінійної моделі, фон — навчальна вибірка). Червоні слова підвищують оцінку «фейк»,
+          сині знижують; базове значення {explanation.baseValue?.toFixed(2)} плюс сума всіх внесків дає рішення моделі.
+          Це опис поведінки моделі, а не перевірка фактів.
+        </p>
+      ) : (
+        <p className="muted small">Червоні слова підвищують оцінку «фейк», сині знижують. Внесок у log-odds логістичної регресії; це опис поведінки моделі, а не перевірка фактів.</p>
+      )}
     </div>
   );
 }

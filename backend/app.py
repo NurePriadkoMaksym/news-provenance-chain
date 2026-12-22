@@ -59,12 +59,15 @@ class Feature(BaseModel):
     token: str
     contribution: float
     direction: Literal["fake", "real"]
+    inText: bool | None = Field(None, description="False for a word whose absence moved the score (SHAP covers absent features too).")
 
 
 class AnalyzeOut(BaseModel):
     fakeProbability: int = Field(..., ge=0, le=100)
     probability: float
     unit: str
+    method: str | None = Field(None, description="Explanation method, e.g. exact linear SHAP.")
+    baseValue: float | None = Field(None, description="SHAP base value E[f(x)] in log-odds; baseValue + sum of all contributions = log-odds of the score.")
     features: list[Feature]
     modelSha256: str
     truncated: bool
@@ -116,6 +119,17 @@ class SummaryOut(BaseModel):
     scoreHistogram: list[int] = Field(..., description="10 bins of width 10 over fakeProbability.")
     modelVersions: int
     oracle: dict
+
+
+class DriftOut(BaseModel):
+    status: Literal["ok", "alert", "insufficient"]
+    alert: bool
+    psi: float | None = Field(..., description="Population Stability Index of the on-chain scores against the held-out reference.")
+    threshold: float
+    n: int = Field(..., description="How many of the latest on-chain scores were compared.")
+    minN: int
+    meanReference: float
+    meanCurrent: float | None
 
 
 class ConfigOut(BaseModel):
@@ -218,7 +232,7 @@ def analyze(body: TextIn):
     if issues:
         raise HTTPException(422, {"message": "The text is not suitable for the model", "issues": issues})
     r = predict(body.text)
-    return AnalyzeOut(**{k: r[k] for k in ("fakeProbability", "probability", "unit", "features", "modelSha256", "truncated")})
+    return AnalyzeOut(**{k: r[k] for k in ("fakeProbability", "probability", "unit", "method", "baseValue", "features", "modelSha256", "truncated") if k in r})
 
 
 @app.get("/api/articles", response_model=list[ArticleOut], tags=["articles"], summary="Articles known to the registry with their scores")
@@ -339,3 +353,14 @@ def summary(chain: Chain = Depends(get_chain)):
         if chain.oracle.functions.hasScore(i).call():
             hist[min(chain.oracle.functions.getScore(i).call()[0] // 10, 9)] += 1
     return SummaryOut(articles=total, byStatus=dict(by), scoreHistogram=hist, modelVersions=chain.oracle.functions.modelVersionCount().call(), oracle=oracle_state())
+
+
+@app.get("/api/model/drift", response_model=DriftOut, tags=["model"],
+         summary="Data drift alert: PSI of the latest on-chain scores against the reference distribution (extra task)")
+def drift(window: int = 100, chain: Chain = Depends(get_chain)):
+    from ml.drift import REFERENCE, live_check
+    if not REFERENCE.exists():
+        raise HTTPException(404, "reports/ml/drift_reference.json not found: run python -m ml.drift")
+    total = len(chain.registry.events.ArticleRegistered().get_logs(from_block=start_block(chain)))
+    scores = [chain.oracle.functions.getScore(i).call()[0] / 100 for i in range(total) if chain.oracle.functions.hasScore(i).call()]
+    return DriftOut(**live_check(scores[-max(1, min(window, 1000)):]))

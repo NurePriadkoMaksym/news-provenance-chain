@@ -10,10 +10,12 @@ export default function Model({ ctx }) {
   const { chain, wallet, roles, track } = ctx;
   const [versions, setVersions] = useState(null);
   const [metrics, setMetrics] = useState(null);
+  const [drift, setDrift] = useState(null);
   const [error, setError] = useState("");
   const load = () => {
     api.modelVersions().then(setVersions).catch((e) => setError(e.message));
     api.modelMetrics().then(setMetrics).catch(() => {});
+    api.drift().then(setDrift).catch((e) => setDrift({ error: e.message }));
   };
   useEffect(load, []);
 
@@ -28,6 +30,7 @@ export default function Model({ ctx }) {
 
   return (
     <div className="stack">
+      <DriftCard drift={drift} />
       <div className="card">
         <h2>Версії моделі</h2>
         {!roles?.modelAdmin && <p className="muted small">Цей гаманець не має ролі адміністратора моделі: кнопка нижче покаже відмову контракту.</p>}
@@ -66,6 +69,24 @@ export default function Model({ ctx }) {
           <p className="muted small">ROC-AUC ≈ 0,5 на LIAR означає, що на коротких твердженнях модель не краща за випадковий вибір. Дивіться картку моделі.</p>
         </div>
       )}
+    </div>
+  );
+}
+
+// Data drift monitor: PSI of the latest on-chain scores against the held-out reference (GET /api/model/drift).
+function DriftCard({ drift }) {
+  if (!drift) return null;
+  if (drift.error) return <div className="card"><h2>Дрейф даних</h2><p className="err">{drift.error}</p></div>;
+  const label = { ok: "стабільно", alert: "сповіщення", insufficient: "замало даних" }[drift.status];
+  return (
+    <div className="card">
+      <div className="row"><h2>Дрейф даних</h2><span className={`badge ${drift.alert ? "bad" : "info"}`}>{label}</span></div>
+      <dl className="facts">
+        <dt>PSI оцінок</dt><dd>{drift.psi == null ? "—" : drift.psi.toFixed(3)} (поріг сповіщення {drift.threshold})</dd>
+        <dt>Порівняно оцінок</dt><dd>{drift.n} останніх із ланцюга (мінімум {drift.minN})</dd>
+        <dt>Середня оцінка</dt><dd>{drift.meanCurrent == null ? "—" : `${Math.round(drift.meanCurrent * 100)}%`} проти {Math.round(drift.meanReference * 100)}% в еталоні</dd>
+      </dl>
+      <p className="muted small">Еталон — оцінки моделі на відкладеній половині тестової вибірки, яку модель не бачила. PSI &lt; 0,1 — стабільно, понад 0,25 — сповіщення всім користувачам.</p>
     </div>
   );
 }

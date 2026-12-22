@@ -1,17 +1,17 @@
 {
   "test": {
-    "psi_score": 0.0401017105673535,
+    "psi_score": 0.044008528632681475,
     "psi_log_length": 0.0756697201731012,
-    "mean_score_ref": 0.4818941244478047,
-    "mean_score_cur": 0.4947222254188008,
+    "mean_score_ref": 0.4819857756501321,
+    "mean_score_cur": 0.4948840967754877,
     "n_cur": 447,
     "alert": false
   },
   "shifted": {
-    "psi_score": 0.8811778214382266,
+    "psi_score": 0.8833711277078277,
     "psi_log_length": 6.845585799916812,
-    "mean_score_ref": 0.4818941244478047,
-    "mean_score_cur": 0.8245170195967871,
+    "mean_score_ref": 0.4819857756501321,
+    "mean_score_cur": 0.8249978497966938,
     "n_cur": 97,
     "alert": true
   }

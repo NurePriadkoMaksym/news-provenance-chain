@@ -46,6 +46,7 @@ export const api = {
   explanation: (id) => request(`/articles/${id}/explanation`),
   integrity: (id) => request(`/articles/${id}/integrity`),
   modelMetrics: () => request("/model/metrics"),
+  drift: () => request("/model/drift"),
   modelVersions: () => request("/model/versions"),
   summary: () => request("/analytics/summary"),
 };

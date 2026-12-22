@@ -1,55 +1,61 @@
 {
   "network": "localhost",
-  "articleId": 3,
-  "cid": "bafkreig65tbhjwly5dg2qjgwzt4owb2vxnbqy52qj3vzfnp5j67fkvc2ye",
+  "articleId": 0,
+  "cid": "bafkreid6m7peqsqz6sffqwetu75qrh3uwvij47627y7xdg2sxzanjil7ze",
   "steps": [
     {
+      "step": "Publisher: registerPublisher",
+      "tx": "0xdf4f7e01aac9d68ba4b108aa045b516b1a745d9fcfb4242694186cad9bd1615b",
+      "block": 8,
+      "gas": 71155
+    },
+    {
       "step": "Publisher: registerArticle",
-      "tx": "0x54d0ffba59b67619b81394377a1bdfef55f97de896211c9af230aaca9ed1a842",
-      "block": 15,
-      "gas": 132523
+      "tx": "0x5f73f32dfce1bba8a783704a6c55de773728b901ea156db30aa053c9620ec258",
+      "block": 9,
+      "gas": 149635
     },
     {
       "step": "Oracle: submitScore",
-      "tx": "0xcea26d24378597ba92875dd428263eb47a14c5df30293cd3fea2a751b167b315",
+      "tx": "0x98d418580aae7e029e0dbe19e92ee9c95c574bea627df5792cf205e5cc45ac23",
       "gas": 150112
     },
     {
       "step": "Verifier A: openRound",
-      "tx": "0x588110a5d1d0f40e438d7423ae05f1e55a85dc7663acdbf5ae890a72a0e7ca9b",
-      "block": 17,
-      "gas": 91257
+      "tx": "0xe92ab335f11244b3477e2fd299c107f6ec1c05d3e19e4bd7e62d08188584e7eb",
+      "block": 11,
+      "gas": 91245
     },
     {
       "step": "Verifier A: stake Agree (2 x min)",
-      "tx": "0x68d0ae734980679141ecad52d54a6d1a16f7ad4b639ace40b849fbb38f56e14b",
-      "block": 18,
-      "gas": 106237
+      "tx": "0xffbad2704c982597d19ec55eeff1e61bc97fce4e8839e61c54b741b7d09e6b02",
+      "block": 12,
+      "gas": 106225
     },
     {
       "step": "Verifier B: stake Disagree (1 x min)",
-      "tx": "0x7bfb1385211ce2ffb0e9dfc571d7e249b7a64e658a4bccc9132fd53cb58c559f",
-      "block": 19,
-      "gas": 72250
+      "tx": "0x761992336da659ce2713067a1b67de38aa9437c849b3b31b84989379d1bc5804",
+      "block": 13,
+      "gas": 72238
     },
     {
       "step": "Anyone: finalize",
-      "tx": "0x66c2878c455ebc91e6d1f66981121669e41a1a5bc58e6d70712be169197414e0",
-      "block": 21,
-      "gas": 105770
+      "tx": "0xc78236644550b574a8aea8ccac5308fb300aee9ba9e23bb6846e5865fe68d83b",
+      "block": 15,
+      "gas": 105758
     },
     {
       "step": "Verifier A: claimReward",
-      "tx": "0x85972de6c4e0bbc81aede46bc181368d31a7648a455735f67bc1b4f73aa431d4",
-      "block": 22,
-      "gas": 71205
+      "tx": "0xc4b34030a47d45521e9782a1e42551d268ec7b7dd956a2ef3f430a6ab34b895f",
+      "block": 16,
+      "gas": 71193
     },
     {
       "step": "Verifier B: claimReward",
-      "tx": "0x5677e7989137cd2f7af5979a8d771f628b51f392a86cca943cc968db5c205ffe",
-      "block": 23,
-      "gas": 69071
+      "tx": "0xf5facc83385a9d48288c435aaa392788d77f544d0b6d90e47d4fd0bef14db5f3",
+      "block": 17,
+      "gas": 69059
     }
   ],
-  "totalGas": 798425
+  "totalGas": 886620
 }

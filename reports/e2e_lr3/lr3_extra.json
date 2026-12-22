@@ -1,0 +1,38 @@
+[
+  {
+    "step": "01_shap_decision",
+    "note": "decision screen with SHAP contributions"
+  },
+  {
+    "step": "02_review_no_round",
+    "note": "reviewer screen before a round"
+  },
+  {
+    "step": "03_round_open_stake_a",
+    "note": "#3 staked 0.01 on FAKE; txs ['0x440b93a005d2ef9d8dcffeba720b112ec71db662e1dd1bdd74b626b5f792ed72', '0x6d1fade85472026480e3eb3f829d32cf381f0a8bd0fd91d37cabfa190902a47f']"
+  },
+  {
+    "step": "04_stake_b",
+    "note": "#4 staked 0.005 on REAL; txs ['0xbe2a8687bcb8d39d1a7949e5c299d055a251ed70cc2c45ffae4e22df0adaea23']"
+  },
+  {
+    "step": "05_round_finalized",
+    "note": "Раунд завершено: стаття підтверджена як фейк. Програли втрачають 50% ставки, ця сума ділиться між переможцями пропорційно вазі. txs ['0xc86fa06a55fbd782a92ef76206343d9c9bc896a1a187567843c00be59ea246d5', '0xbe2a8687bcb8d39d1a7949e5c299d055a251ed70cc2c45ffae4e22df0adaea23']"
+  },
+  {
+    "step": "06_reward_claimed",
+    "note": "#3 claimed; txs ['0xe3e6b560c1a5b4fdcaa4d574e8bfe3100556ec64f59497d97e8dc3d94256f69c']"
+  },
+  {
+    "step": "07_audit_after_round",
+    "note": "audit trail with market events"
+  },
+  {
+    "step": "08_drift_banner",
+    "note": "Сповіщення: виявлено дрейф даних. Розподіл останніх 33 оцінок у ланцюгу відрізняється від еталонного (PSI = 4.80 > 0.25; середня оцінка 91% проти 48%). Рішення моделі можуть бути ненадійними; деталі на вкладці «Модель»."
+  },
+  {
+    "step": "09_drift_card",
+    "note": "model screen with drift card"
+  }
+]

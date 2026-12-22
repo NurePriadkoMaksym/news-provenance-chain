@@ -85,8 +85,8 @@ function Detail({ id, ctx, onChanged }) {
       </div>
       {art.scored && (
         <div className="card">
-          <h3>Що вплинуло на рішення</h3>
-          {exp?.error ? <p className="err">{exp.error}</p> : <Features features={exp?.features} />}
+          <h3>Що вплинуло на рішення (SHAP)</h3>
+          {exp?.error ? <p className="err">{exp.error}</p> : <Features features={exp?.features} explanation={exp} />}
         </div>
       )}
       <div className="card">

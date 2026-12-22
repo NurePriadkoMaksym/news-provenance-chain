@@ -2,6 +2,10 @@
 against a held-out reference. PSI < 0.1 stable, 0.1-0.25 moderate, > 0.25 alert.
 
     python -m ml.drift           # demo: test split (no drift) vs. artificially shifted batch -> reports/ml/13_drift_demo.png
+                                 # + reports/ml/drift_reference.json, the reference the API compares on-chain scores with
+
+Live alert: GET /api/model/drift (backend/app.py) takes the last scores written by the oracle to the chain, computes
+the PSI against drift_reference.json and returns alert=true above 0.25; the web interface shows a banner to every user.
 """
 import json
 
@@ -12,6 +16,33 @@ from .common import DATA_PROCESSED, REPORTS
 from .predict import load
 
 ALERT = 0.25
+MIN_LIVE = 20  # fewer on-chain scores than this give an unstable PSI: the API reports "insufficient data"
+REFERENCE = REPORTS / "drift_reference.json"
+
+
+def held_out_reference(model):
+    held = pd.read_csv(DATA_PROCESSED / "test.csv.gz").sample(frac=1, random_state=42)
+    return held.iloc[: len(held) // 2], held.iloc[len(held) // 2:]
+
+
+def save_reference(model):
+    """Scores of the reference half (never used for training) - what "no drift" looks like for the live check."""
+    ref, _ = held_out_reference(model)
+    scores = model.predict_proba(ref["text"].str.slice(0, 20000))[:, 1]
+    REFERENCE.write_text(json.dumps({"source": "held-out half of the test split (seed 42)", "threshold": ALERT, "n": int(len(scores)),
+                                     "scores": [round(float(v), 4) for v in scores]}, indent=1), encoding="utf-8")
+    return scores
+
+
+def live_check(scores, reference=None):
+    """PSI of the live scores (0..1) against the reference; the basis of the alert in the interface."""
+    if reference is None:
+        reference = json.loads(REFERENCE.read_text(encoding="utf-8"))["scores"]
+    res = {"n": len(scores), "threshold": ALERT, "minN": MIN_LIVE, "meanReference": float(np.mean(reference))}
+    if len(scores) < MIN_LIVE:
+        return {**res, "status": "insufficient", "alert": False, "psi": None, "meanCurrent": float(np.mean(scores)) if scores else None}
+    value = psi(np.asarray(reference), np.asarray(scores))
+    return {**res, "status": "alert" if value > ALERT else "ok", "alert": value > ALERT, "psi": round(value, 4), "meanCurrent": float(np.mean(scores))}
 
 
 def psi(reference, current, bins=10):
@@ -35,8 +66,8 @@ def main():
     model, _ = load()
     # The reference must be scored on data the model has NOT been trained on (train+val were), otherwise its scores
     # are over-confident and every new batch looks "drifted". Half of the held-out test split is the reference.
-    held = pd.read_csv(DATA_PROCESSED / "test.csv.gz").sample(frac=1, random_state=42)
-    ref, te = held.iloc[: len(held) // 2], held.iloc[len(held) // 2:]
+    ref, te = held_out_reference(model)
+    save_reference(model)
     shifted = te[te.text.str.len() < 1800]  # simulated drift: only short breaking-news items arrive
     ok, bad = report(ref, te, model), report(ref, shifted, model)
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.9))

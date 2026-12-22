@@ -130,7 +130,7 @@ def test_summary_counts_and_oracle_state(client, system):
 def test_openapi_document_describes_every_endpoint(client):
     spec = client.get("/openapi.json").json()
     assert {"/api/health", "/api/articles", "/api/articles/{article_id}", "/api/articles/upload", "/api/articles/{article_id}/integrity",
-            "/api/model/versions", "/api/model/metrics", "/api/analytics/summary", "/api/analyze"} <= set(spec["paths"])
+            "/api/model/versions", "/api/model/metrics", "/api/model/drift", "/api/analytics/summary", "/api/analyze"} <= set(spec["paths"])
     assert all(op.get("summary") for p in spec["paths"].values() for op in p.values())
     assert client.get("/docs").status_code == 200
 
@@ -139,3 +139,25 @@ def test_config_gives_the_interface_the_deployed_addresses(client, system):
     c = client.get("/api/config").json()
     assert c["chainId"] == 31337 and set(c["addresses"]) == {"ProvenanceRegistry", "CredibilityOracle", "VerificationMarket"}
     assert c["addresses"]["CredibilityOracle"] == system.chain.oracle.address
+
+
+def test_drift_needs_enough_scores_then_compares_with_reference(client, system):
+    scored_article(system)
+    r = client.get("/api/model/drift").json()
+    assert r["status"] == "insufficient" and r["alert"] is False and r["psi"] is None and r["n"] == 1
+
+
+def test_drift_alert_fires_on_shifted_scores_and_not_on_reference_like_ones():
+    import json
+    from ml.drift import REFERENCE, live_check
+    ref = json.loads(REFERENCE.read_text(encoding="utf-8"))["scores"]
+    calm = live_check(ref[::3])  # a sample of the reference itself: no drift
+    shifted = live_check([0.97] * 25 + [0.9] * 10)  # the model suddenly calls almost everything fake
+    assert calm["status"] == "ok" and calm["psi"] < 0.25
+    assert shifted["status"] == "alert" and shifted["alert"] and shifted["psi"] > 0.25
+
+
+def test_analyze_returns_shap_explanation(client):
+    r = client.post("/api/analyze", json={"text": FAKE_TEXT}).json()
+    assert r["unit"] == "SHAP, log-odds" and r["method"].startswith("SHAP") and isinstance(r["baseValue"], float)
+    assert all("inText" in f for f in r["features"])
